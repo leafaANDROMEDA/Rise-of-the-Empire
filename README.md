@@ -1,5 +1,15 @@
 # Rise-of-the-Empire
-web: https://jakpik.github.io/Rise-of-the-Empire/
+
+[Výběr kampaní](https://leafaandromeda.github.io/Rise-of-the-Empire/) · [Under the Red Glass](https://leafaandromeda.github.io/Rise-of-the-Empire/role_select.html?campaign=REDGLASS)
+
+## GitHub Pages
+
+V nastavení [Settings → Pages](https://github.com/leafaANDROMEDA/Rise-of-the-Empire/settings/pages) vyber při první aktivaci `Deploy from a branch`, větev `main` a složku `/ (root)`. Po aktivaci se web aktualizuje s každou změnou v `main`.
+
+Soubor `.nojekyll` ponech v kořeni repozitáře. Prohlížeč načítá původní poznámky `.md` a sám zpracovává jejich tagy.
+
+Původní web projektu je na [JakPik](https://jakpik.github.io/Rise-of-the-Empire/).
+
 ## Použití
 Pro vytvoření poznámky, záznamu z kampaně, či NPC a dalších... Stačí vytvořit soubor s koncovkou .md v příslušné složce.
 Všechny poznámky lze najít ve složce notes.
