@@ -32,3 +32,23 @@ class CampaignNavigation(unittest.TestCase):
         for name, role in (("Rozalína", "ROZALINA"), ("Oltha Elingoll", "OLTHA"),
                            ("Kája", "KAJA"), ("Bimbo Šourek", "BIMBO")):
             self.assertEqual(read_tags(ACADEMY / "Vysvědčení" / (name + ".md")), [role])
+
+    def test_session_visibility(self):
+        participants = ["BIMBO", "FRESA"]
+        for path in (
+            "Kronika kampaně.md",
+            "Locations/Kabinet Nicolase Bolase.md",
+            "Locations/Karanténní prostory KGB.md",
+            "Locations/Mapová místnost M1.md",
+            "Locations/Místnost magických podstavců.md",
+            "Locations/Úkryt U1.md",
+            "NPCs/Kyblík.md", "NPCs/Toast Rock.md",
+            "Magické předměty/Hřejivé rukavice.md",
+            "Magické předměty/Magický předmět s blesky.md",
+        ):
+            self.assertEqual(read_tags(ACADEMY / path), participants, path)
+        self.assertEqual(read_tags(ACADEMY / "Quests/Bolasova dohoda.md"), ["FRESA"])
+        self.assertEqual(read_tags(ACADEMY / "Studijní povinnosti/Bimbo – Etika využití konstruktů.md"), ["BIMBO"])
+        self.assertEqual(read_tags(ACADEMY / "Studijní povinnosti/Fresa – Etika využití konstruktů.md"), ["FRESA"])
+        self.assertEqual(read_tags(ACADEMY / "Frakce/KGB.md"), [])
+        self.assertEqual(read_tags(ACADEMY / "Postavy/Fresa.md"), [])

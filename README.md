@@ -42,6 +42,8 @@ Tagy piš na samostatný řádek na začátku souboru. Lze je spojit, napříkla
 | `--OLTHA--` | Oltha Elingoll a DM |
 | `--KAJA--` | Kája a DM |
 | `--BIMBO--` | Bimbo Šourek a DM |
+| `--FRESA--` | Fresa a DM |
+| `--BIMBO----FRESA--` | Bimbo, Fresa a DM |
 | `--MAGIC----SCHOLAR----MISSING--` | Všichni, u jména NPC se zobrazí tři ikony |
 
 Pro neveřejný odstavec na jinak společné stránce vlož blok bez prázdných řádků. Pro konkrétní postavu nahraď `DM` identifikátorem její role.
@@ -49,6 +51,14 @@ Pro neveřejný odstavec na jinak společné stránce vlož blok bez prázdných
 ```html
 <div class="Player_Info" id="DM" data-title="DM · Poznámky k postavě">
 Text pro vypravěče
+</div>
+```
+
+Pro odstavec sdílený více postavami použij místo `id` atribut `data-roles` s identifikátory oddělenými čárkou. Například:
+
+```html
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Společné poznámky">
+Text pro Bimba, Fresu a DM
 </div>
 ```
 

@@ -28,3 +28,7 @@ Tunely: Klub má přístup k mapám potrubí a ventilačních šachet. Hráči s
 Zbraně: Členové klubu vyrábějí vylepšené verze netradičních zbraní (nunchaku, sai, hole).
 Informace: „Krysy“ (mladší členové klubu) slyší všechno, co se šustne v chodbách.
 </div>
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Procvičování magie">
+V tréninkovém sále proběhla ukázka kouzla Dancing Lights, při níž se objevila čtyři poletující světélka. Následující pokus o seslání nebyl v záznamu dokončen.
+</div>

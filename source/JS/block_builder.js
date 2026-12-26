@@ -2,7 +2,7 @@ function buildItem(tag, attributeName) {
     const div = document.createElement('div');
     div.className = 'item';
 
-    const labels = {race: 'Rasa', age: 'Věk', profession: 'Povolání', location: 'Místo'};
+    const labels = {race: 'Rasa', age: 'Věk', profession: 'Povolání', location: 'Místo', who: 'Zadavatel', where: 'Místo zadání', reward: 'Odměna', deadline: 'Termín', status: 'Stav'};
     div.appendChild(getHeader('h3', (labels[attributeName] || attributeName) + ':'));
 
     div.appendChild(getAttributeParagraph(tag.dataset[attributeName]));

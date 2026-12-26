@@ -17,3 +17,8 @@ Instinkt lovce – má výhodu proti těm, kteří v boji ještě nejednali.
 Znalec monster – jako bonusovou akci může hodem na Nature nebo Arcana poznat slabosti a odolnosti tvora.
 Útok kouzlem +10, záchrana proti kouzlům DC 18. Útočí dvakrát holí, případně jednou holí a jednou drápy.
 </div>
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Praktická biologie a Fresina proměna">
+Při praktické biologii studenty pověřila získáním vzorků slizu magických slimáků. Hudba slimáky uklidňovala. Po neúspěšném prvním pokusu oběma umožnila úkol zopakovat.
+Později si všimla Fresiny proměny. Řekla, že už podobný případ na akademii znali, a odkázala studenty na profesora Bolase.
+</div>

@@ -2,22 +2,74 @@
   "notes/Under the Red Glass": {
     "Úvod.md": [],
     "Deník profesora.md": [],
+    "Frakce": {
+      "KGB.md": []
+    },
     "Koleje": {
       "Cesta a směr.md": [],
       "Obrana a útok.md": []
     },
     "Konec prvního dějství.md": [],
+    "Kronika kampaně.md": [
+      "BIMBO",
+      "FRESA"
+    ],
     "Locations": {
       "Akademie Stříbrného moře.md": [],
-      "Klub sýra.md": []
+      "Kabinet Nicolase Bolase.md": [
+        "BIMBO",
+        "FRESA"
+      ],
+      "Karanténní prostory KGB.md": [
+        "BIMBO",
+        "FRESA"
+      ],
+      "Klub sýra.md": [],
+      "Knihovna akademie.md": [],
+      "Levitující ostrov se stájemi.md": [],
+      "Mapová místnost M1.md": [
+        "BIMBO",
+        "FRESA"
+      ],
+      "Místnost magických podstavců.md": [
+        "BIMBO",
+        "FRESA"
+      ],
+      "Město u akademie.md": [],
+      "Ošetřovna.md": [],
+      "Úkryt U1.md": [
+        "BIMBO",
+        "FRESA"
+      ]
+    },
+    "Magické předměty": {
+      "Hřejivé rukavice.md": [
+        "BIMBO",
+        "FRESA"
+      ],
+      "Magický předmět s blesky.md": [
+        "BIMBO",
+        "FRESA"
+      ]
     },
     "NPCs": {
       "Bum O’Hoolihan.md": [],
+      "Doktor Paterson.md": [],
+      "Enhet Köster.md": [],
+      "Fenrik Brime.md": [],
+      "Kyblík.md": [
+        "BIMBO",
+        "FRESA"
+      ],
       "Lady Beatrice d’Vance.md": [],
       "Lumia Sněhová.md": [],
       "Nicolas Bolas.md": [],
       "Nyx.md": [],
       "Serafina Onyx.md": [],
+      "Toast Rock.md": [
+        "BIMBO",
+        "FRESA"
+      ],
       "Ugin.md": [],
       "Valerian Throne.md": [],
       "Xilo-Phon.md": []
@@ -26,6 +78,10 @@
       "KAJA",
       "ROZALINA"
     ],
+    "Postavy": {
+      "Bimbo Šourek.md": [],
+      "Fresa.md": []
+    },
     "Přednášky": {
       "Metalurgie.md": [],
       "Teorie magie.md": []
@@ -41,7 +97,20 @@
         "DM"
       ]
     },
+    "Quests": {
+      "Bolasova dohoda.md": [
+        "FRESA"
+      ]
+    },
     "Studenti.md": [],
+    "Studijní povinnosti": {
+      "Bimbo – Etika využití konstruktů.md": [
+        "BIMBO"
+      ],
+      "Fresa – Etika využití konstruktů.md": [
+        "FRESA"
+      ]
+    },
     "Vysvědčení": {
       "Bimbo Šourek.md": [
         "BIMBO"

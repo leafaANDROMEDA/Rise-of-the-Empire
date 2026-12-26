@@ -25,7 +25,7 @@ const CAMPAIGNS = {
     wallpaper: "Images/redglasswalpaper.png",
     roles: {
       DM: "DM", ROZALINA: "Rozalína", OLTHA: "Oltha Elingoll",
-      KAJA: "Kája", BIMBO: "Bimbo Šourek"
+      KAJA: "Kája", BIMBO: "Bimbo Šourek", FRESA: "Fresa"
     }
   }
 };

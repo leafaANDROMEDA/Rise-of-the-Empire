@@ -15,3 +15,8 @@ Nesnáší Valerianovu šikanu. Chce rychle dostudovat, získat známosti a zalo
 Šlechtické vychování – má výhodu při hodech na Inteligenci (Historie) a Charisma (Zdvořilost) v otázkách etikety, šlechty a diplomacie.
 Má pečlivě zapečetěný doporučující dopis.
 </div>
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Setkání ve výuce">
+Při hodině praktické alchymie pracovala Beatrice ve dvojici s Nyx a prováděla většinu práce.
+Později pomohla Bimbovi a Frese zjistit den v týdnu a ukázala jim úkoly z etiky využití konstruktů.
+</div>

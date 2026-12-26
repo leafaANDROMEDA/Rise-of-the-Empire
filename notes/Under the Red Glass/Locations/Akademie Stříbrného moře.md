@@ -2,7 +2,7 @@
 data-name="Akademie Stříbrného moře"
 data-info="Labyrint věží z bílého kamene a levitujících zahrad. Budova se mění. K akademii patří knihovna, hvězdárna i koleje. Nad věžemi se vznáší Leviathan, spelljammer třídy Apex."
 data-buildings="Nebeské molo, Aula ozvěn, Hlavní síň, Koleje, Klub sýra"
-data-npc="Xilo-Phon, Nicolas Bolas, Lumia Sněhová, Bum O’Hoolihan, Serafina Onyx, Ugin, Lady Beatrice d’Vance, Nyx, Valerian Throne"
+data-npc="Xilo-Phon, Nicolas Bolas, Lumia Sněhová, Bum O’Hoolihan, Serafina Onyx, Ugin, Lady Beatrice d’Vance, Nyx, Valerian Throne, Enhet Köster, Fenrik Brime, Doktor Paterson"
 ></div>
 
 ## Nebeské molo
@@ -51,3 +51,27 @@ Mávne rukou a na prázdných zlatých podnosech před vámi se s tichým puf ob
 ## Klub sýra
 
 V [Klubu sýra](<Klub sýra.md>) se peče pizza a v tréninkovém sále se procvičují kouzla.
+
+## Další známá místa
+
+- [Knihovna akademie](<Knihovna akademie.md>)
+- [Ošetřovna](<Ošetřovna.md>)
+- [Levitující ostrov se stájemi](<Levitující ostrov se stájemi.md>)
+- [Město u akademie](<Město u akademie.md>)
+
+## Dění na akademii
+
+- [KGB](<../Frakce/KGB.md>)
+- [Výuka](<../Výuka.md>)
+- [Studenti](<../Studenti.md>)
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Objevené prostory">
+<ul>
+<li><a href="Mapová místnost M1.md">Mapová místnost M1</a></li>
+<li><a href="Úkryt U1.md">Úkryt U1</a></li>
+<li><a href="Místnost magických podstavců.md">Místnost magických podstavců</a></li>
+<li><a href="Karanténní prostory KGB.md">Karanténní prostory KGB</a></li>
+<li><a href="Kabinet Nicolase Bolase.md">Kabinet Nicolase Bolase</a></li>
+<li><a href="../Kronika kampaně.md">Kronika kampaně</a></li>
+</ul>
+</div>

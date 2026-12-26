@@ -63,3 +63,8 @@ Závěsy: Pokud tam nějaké byly, teď jsou z nich jen plesnivé cáry. Větši
 Umyvadla: Polovina z nich je rozbitá na kusy. V těch zbývajících někdo pravidelně pere své zakrvácené obvazy nebo tam čistí boty od bláta.
 
 Zrcadla: Žádné není vcelku. Střepy jsou ale oblíbenou komoditou – studenti si je vylamují ze zdí a používají je jako improvizované řezné zbraně. Ta trocha skla, co zbyla, je počmáraná nápisy
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Stav koleje po ztraceném týdnu">
+Bimbo po návratu zjistil, že kolej je v ještě horším stavu. Některé pokoje střežili studenti, ostatní byly bez dveří, okenic i postelí. Vybavení končilo v centrálním ohništi a společenská místnost byla neuklizená.
+Během silné bouřky v noci pronikla voda dovnitř a zatopila i ohniště. Bimbo se přesunul do suché společenské místnosti školy, kde osychal do rána.
+</div>

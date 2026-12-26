@@ -12,3 +12,7 @@ V kartě je uvedená jako člověk a cleric. Má tři sloty 1. úrovně a dva sl
 Hledá způsob, jak vyvolat duše ztracené v Astrálním moři. Chce najít nebo oživit ztraceného bratra.
 Má slabost pro Lumiu, která se jí jako jedna z mála nebojí.
 </div>
+
+<div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Incident v učebně B89H">
+Po hodině etiky využití konstruktů, když byl Köster pryč a většina studentů již odešla, viděli Bimbo a Fresa Nyx zapálit hromadu odevzdaných seminárních prací. Poté odešla. Její motiv jim není známý.
+</div>

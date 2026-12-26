@@ -11,8 +11,8 @@ function parseMarkdown(md, pageId) {
   const template = document.createElement('template');
   template.innerHTML = marked.parse(parsed);
   template.content.querySelectorAll('.Player_Info').forEach(tag => {
-    const id = roleId(tag.id);
-    if (window.PLAYER_ROLE !== 'DM' && (!PLAYERS.has(id) || id !== window.PLAYER_ROLE)) {
+    const allowed = (tag.dataset.roles ?? tag.id).split(',').map(roleId);
+    if (window.PLAYER_ROLE !== 'DM' && !allowed.some(id => PLAYERS.has(id) && id === window.PLAYER_ROLE)) {
       tag.remove();
     }
   });
