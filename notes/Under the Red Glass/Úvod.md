@@ -15,7 +15,3 @@ Z mraků nad školou se pomalu, jako predátor kroužící kolem kořisti, vyno�
 Stín toho kolosu na vás dopadá jako těžká deka. Zatímco se ten gigantický mech-žralok nad vámi líně převaluje, uvědomujete si klíčovou věc: nikdo na vás nečeká. Žádný učitel s cedulkou „Prváci tudy“, žádný delegát. Jste jen další várka aspirantů. Tiskněte k sobě své skromné batohy, učebnice a lexikony a prostě se, vedeni pudem sebezáchovy, zařadíte do řeky těl, která se valí k masivním bránám školy.
 
 [Vstoupit do Akademie Stříbrného moře](<Locations/Akademie Stříbrného moře.md>)
-
----
-
-*Základ(1).docx*

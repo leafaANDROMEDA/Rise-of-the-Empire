@@ -17,7 +17,3 @@
 ## Závěrečné vyjádření zkušební komise
 
 Studentka je bezesporu alchymistickým a astrologickým géniem. Její práce v laboratoři dalece přesahuje osnovy tohoto ročníku. Zcela jí však chybí pochopení pro práva oživených entit.
-
----
-
-*vysvědčení.pptx*

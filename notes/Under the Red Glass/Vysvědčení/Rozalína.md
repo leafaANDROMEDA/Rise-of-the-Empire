@@ -17,7 +17,3 @@
 ## Závěrečné vyjádření zkušební komise
 
 Rozalína má hluboké porozumění pro vesmírné zákonitosti i pro umělý život. Její teoretické znalosti jsou bezchybné a příkladné. Je však nutné zdůraznit, že studentka představuje bezpečnostní riziko v alchymistických laboratořích.
-
----
-
-*vysvědčení.pptx*

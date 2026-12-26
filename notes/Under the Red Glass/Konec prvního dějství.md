@@ -13,7 +13,3 @@ Ale někde hluboko, pod hromadou popsaných pergamenů, taháků a nedopitých l
 ## Čtrnáct dní prázdnin
 
 A jakmile s úlevou odevzdáte poslední test a inkoust na závěrečných esejích zaschne, brány akademie se otevřou a vás čekají zasloužené prázdniny. Tady příběh na chvíli předávám vám. Než se znovu sejdeme u stolu, promyslete si, jak vaše postavy toto 14denní volno stráví. Odjedou zpátky k rodinám, najdou si brigádu v nějakém zapadlém magickém krámku, nebo se na celé prázdniny zavřou v pokoji a budou se snažit nemyslet na to, co prožili? Vymyslete si svůj vlastní prázdninový program a doplňte si síly. Budete je potřebovat. Až si totiž odpočinete a získáte pár nových vzpomínek, iluze bezstarostného volna se rozplyne. Naše další série odstartuje přesně tam, kde začíná nová noční můra každého studenta – prvním dnem druhého semestru.
-
----
-
-*Stíny na chodbách magické akademie… · závěr prvního dějství*

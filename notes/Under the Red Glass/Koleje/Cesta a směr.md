@@ -49,7 +49,3 @@ Teplotní ruleta: Magický ohřívač vody je náladový. Buď z tlamy příšer
 Tlak vody: Proud vody je buď slabé kapání (připomínající netěsnící střechu), nebo tak silný proud, že tě doslova přimáčkne ke zdi a máš pocit, že tě bičuje vodní dělo při námořní bitvě.
 
 Zrcadla nad umyvadly jsou stará a zakalená. Mají tendenci ukazovat ti tvůj obličej tak, jak by vypadal po deseti letech strávených na moři – s kurdějemi, opálením od soli a s pirátskou páskou přes oko. Navíc každých pět minut zrcadlo „vyplivne“ spršku slané vody přímo do obličeje toho, kdo se v něm prohlíží, s posměšným zvukem připomínajícím šplouchnutí vlny.
-
----
-
-*Koleje(1).docx*

@@ -1,5 +1,3 @@
---DM--
-
 # Deník profesora
 
 <div class="Day" data-date="28. září">
@@ -10,6 +8,7 @@ Rektorát po mně žádal vyřešení Galerie šepotu na 31. patře. Vedení i a
 Chrlice na východní fasádě. Katedra magizoologie se dohaduje, zda jde o křemičité tvory s pomalým metabolismem. Sledoval jsem je thaumatografem a viděl jejich zdrojový účel. Nejsou živí. Jsou to asanační konstrukty a diagnostické uzly. Pohybují se přesně o tolik, kolik je třeba k vyvážení energetických toků v obvodovém plášti školy. Větší chrlič požírá menšího pokaždé, když menší uzel vyčerpá svou kapacitu na filtraci chyb v iluzi. A ten štěrk padající na nádvoří? Zbytková škvára po recyklaci vyhořelých kouzel, kterými se zdejší studenti učí zabíjet. Všechno je to jen trenažér. A já jsem byl příliš dlouho slepý, než abych viděl, že i vzduch, který dýcháme, má přesně odměřenou hustotu.
 </div>
 
+<div class="Player_Info" id="DM" data-title="DM · Další zápisy">
 <div class="Day" data-date="12. října">
 Po sedmi týdnech obcházení kotevních run v západním křídle jsem znovu našel ten úkryt. Místnost, na kterou jsem narazil v mlhavých vzpomínkách na své první dny zde. Architektonicky je to nemožná kapsa – třímetrová chodba skrývající dvacetimetrové klenby. Je to izolovaný archiv mimo běžný běh osnov. A zbroj tam stále čekala. Zvládl jsem prolomit bezpečnostní abjuraci a vynesl ji ven, než si odchylky všimla STB. Nala. Když jsem se jí dotkl, neucítil jsem chlad oceli, ale náhlý, oslepující záblesk paměti. Ta zbroj nebyla vyrobena pro studenty. Patřila mně. V dobách, než mě ti zvenčí polapili, zbavili jména a uvěznili v tomto těle, abych jim jako nekonečný generátor přednášek a zkoušek formoval novou generaci válečných mágů.
 </div>
@@ -65,7 +64,4 @@ Cesta ven vede skrz Velký trezor v suterénu.
 Celá léta nám tloukli do hlavy, že je to skladiště zakázaných prokletých artefaktů, kam nesmí vkročit noha pedagoga ani žáka pod trestem okamžitého vymazání z univerzitních matrik. Lhali. Včera v noci jsem přinutil optiku Naly proniknout třemi vrstvami olověných kleteb. Žádné relikvie tam nejsou. Trezor je dekompresní komora. Je to jediné místo v celé této iluzi, kde se kód simulace fyzicky dotýká biologických těl ponořených v kádích tam venku. Je to rozhraní, bod odpojení.
 Dostat se dovnitř ale znamená projít peklem.
 </div>
-
----
-
-*denik(1).docx*
+</div>

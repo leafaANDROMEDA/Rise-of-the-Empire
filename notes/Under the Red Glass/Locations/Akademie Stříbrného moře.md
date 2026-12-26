@@ -1,7 +1,7 @@
 <div class="Location"
 data-name="Akademie Stříbrného moře"
 data-info="Labyrint věží z bílého kamene a levitujících zahrad. Budova se mění. K akademii patří knihovna, hvězdárna i koleje. Nad věžemi se vznáší Leviathan, spelljammer třídy Apex."
-data-buildings="Nebeské molo, Aula ozvěn, Hlavní síň, Koleje"
+data-buildings="Nebeské molo, Aula ozvěn, Hlavní síň, Koleje, Klub sýra"
 data-npc="Xilo-Phon, Nicolas Bolas, Lumia Sněhová, Bum O’Hoolihan, Serafina Onyx, Ugin, Lady Beatrice d’Vance, Nyx, Valerian Throne"
 ></div>
 
@@ -47,8 +47,7 @@ Mávne rukou a na prázdných zlatých podnosech před vámi se s tichým puf ob
 
 - [Kolej obrany a útoku](<../Koleje/Obrana a útok.md>)
 - [Kolej cesty a směru](<../Koleje/Cesta a směr.md>)
-- [Jídelníček](<../Koleje/Jídelníček.md>)
 
----
+## Klub sýra
 
-*Základ(1).docx · Koleje(1).docx · Npc(1).pptx*
+V [Klubu sýra](<Klub sýra.md>) se peče pizza a v tréninkovém sále se procvičují kouzla.

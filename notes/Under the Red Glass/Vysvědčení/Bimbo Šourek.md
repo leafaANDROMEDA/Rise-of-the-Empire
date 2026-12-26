@@ -17,7 +17,3 @@
 ## Závěrečné vyjádření zkušební komise
 
 Šourek prokazuje mimořádné splynutí s přírodními vědami, faunou i flórou. Při kontaktu se zvířaty a tvorbě lektvarů je jeho nadání nesporné. Komise si však dělá starosti s jeho až odporem k složitějším zaklínadlům a konstruktům.
-
----
-
-*vysvědčení.pptx*

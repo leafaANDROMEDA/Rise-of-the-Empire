@@ -27,7 +27,7 @@ function parseMarkdown(md, pageId) {
   // Na malém displeji se u širokých tabulek zobrazí záhlaví u každé hodnoty.
   contentEl.querySelectorAll('table').forEach(table => {
     const headers = Array.from(table.querySelectorAll('thead th'), th => th.textContent);
-    if (headers.length < 4) return;
+    if (headers.length < 3) return;
     table.classList.add('wide-table');
     table.querySelectorAll('tbody tr').forEach(row => {
       Array.from(row.cells).forEach((cell, index) => { cell.dataset.label = headers[index]; });

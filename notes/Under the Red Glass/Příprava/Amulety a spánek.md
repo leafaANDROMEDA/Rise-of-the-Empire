@@ -9,7 +9,3 @@ Povinné „ochranné“ amulety: Všichni studenti dostanou nové školní odzn
 Důvod: Postava teď leží v šlechticově pokoji v hlubokém, magicky vyvolaném spánku. Elf tvrdí, že jde o vzácnou reakci na elfí jídlo, ale nemůže ji probudit.
 
 Podezření: Postava má u sebe u postele kytici květin od onoho elfa s přáníčkem: „Odpočívej sladce, včerejšek byl nezapomenutelný.“ Hráči mohou v pokoji najít prázdnou lahvičku od neznámého lektvaru.
-
----
-
-*into the story(1).docx*

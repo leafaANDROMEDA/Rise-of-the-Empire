@@ -16,7 +16,3 @@ Každý hráč napíše svou odpověď na papír, aby od sebe neopisovali. Pokud
 - **Pokud se snaží světlo opravit/posílit** – Snažím se do kuličky vdechnout svou vlastní magii, nebo Zkoumám, jak funguje.
 - **Pokud světlo použijí k boji/obraně** – Vložím světlo do své zbraně a připravím se k úderu, nebo Vytvořím ze světla štít kolem sebe.
 - **Pokud se světlem splynou nebo ho nechají zhasnout** – Světlo spolknu, aby ho to Něco nenašlo, nebo Zhasnu ho sám a zmizím ve tmě.
-
----
-
-*Základ(1).docx*

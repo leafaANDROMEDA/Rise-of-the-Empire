@@ -15,7 +15,3 @@ Věří, že magie patří jen vyvoleným. Chce být nejlepší a zabránit „l
 Arogance moci – výhoda na záchranné hody proti okouzlení a vystrašení.
 Útok kouzlem +7, záchrana proti kouzlům DC 15. Sloty podle úrovně od první do čtvrté – 6, 4, 3 a 1.
 </div>
-
----
-
-*Npc(1).pptx*

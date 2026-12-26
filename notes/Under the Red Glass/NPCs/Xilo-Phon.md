@@ -15,7 +15,3 @@ Bolasův záchvat hněvu dokáže utišit předčítáním rozpočtu na opravu v
 Dar jazyků – trvale na něj působí Comprehend Languages a Tongues. Rozumí mluvenému i psanému slovu včetně šifer.
 Slabá magie, silná slova – nemůže sesílat kouzla vyšší než 5. úrovně. Útok kouzlem +10, záchrana proti kouzlům DC 18.
 </div>
-
----
-
-*Npc(1).pptx · Základ(1).docx*

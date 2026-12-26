@@ -17,7 +17,3 @@
 ## Závěrečné vyjádření zkušební komise
 
 Kája exceluje v přípravě substancí, stravování v terénu i v etických otázkách. Pokud má na svou práci klid a řád, je její výkon precizní. Jakmile se však ocitne pod tlakem, zpanikaří a představuje hrozbu pro své okolí i pro sebe samu.
-
----
-
-*vysvědčení.pptx*

@@ -73,7 +73,3 @@ Když se v takovém tenkém místě nahromadí příliš mnoho energie, vznikne 
 Většina elementálů – ohnivých biřiců nebo zemních duchů – nemá inteligenci ani schopnost sesílat Sférický posun. Do našeho světa se dostanou buď náhodou, když 'vpadnou' do takového víru, nebo když je přitáhne silná koncentrace jejich vlastního živlu u nás.
 
 Někdy sféra nepropustí jen bytost, ale i svou povahu. Pokud se v lese otevře stabilní trhlina do feywildu, stromy začnou růst do nepředstavitelných výšek, zvířata získají schopnost mluvit a čas se v okruhu několika mil začne ohýbat.
-
----
-
-*přednášky(1).docx*

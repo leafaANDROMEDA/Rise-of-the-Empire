@@ -1,14 +1,15 @@
 {
   "notes/Under the Red Glass": {
     "Úvod.md": [],
+    "Deník profesora.md": [],
     "Koleje": {
       "Cesta a směr.md": [],
-      "Jídelníček.md": [],
       "Obrana a útok.md": []
     },
     "Konec prvního dějství.md": [],
     "Locations": {
-      "Akademie Stříbrného moře.md": []
+      "Akademie Stříbrného moře.md": [],
+      "Klub sýra.md": []
     },
     "NPCs": {
       "Bum O’Hoolihan.md": [],
@@ -21,6 +22,10 @@
       "Valerian Throne.md": [],
       "Xilo-Phon.md": []
     },
+    "Nový den, nová osobnost.md": [
+      "KAJA",
+      "ROZALINA"
+    ],
     "Přednášky": {
       "Metalurgie.md": [],
       "Teorie magie.md": []
@@ -32,22 +37,7 @@
       "Amulety a spánek.md": [
         "DM"
       ],
-      "Astronomie.md": [
-        "DM"
-      ],
-      "Deník profesora.md": [
-        "DM"
-      ],
-      "Klub Krunýře.md": [
-        "DM"
-      ],
-      "Nový den, nová osobnost.md": [
-        "DM"
-      ],
       "Rozřazování.md": [
-        "DM"
-      ],
-      "Test z teorie magie.md": [
         "DM"
       ]
     },

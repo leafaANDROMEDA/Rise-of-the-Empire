@@ -15,7 +15,3 @@
 ## Třetí ročník
 
 [Valerian Throne](<NPCs/Valerian Throne.md>)
-
----
-
-*vysvědčení.pptx · Npc(1).pptx*

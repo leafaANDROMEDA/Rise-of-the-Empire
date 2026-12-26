@@ -131,7 +131,3 @@ Mechanika v 5e:
 Slouží k výrobě magických hůlek, prstenů, zbrojí a zbraní
 
 Zbraň z orichalka může sloužit jako magické ohnisko (Spellcasting Focus) pro sesílání kouzel a dává +1 k bonusu k útoku kouzlem.
-
----
-
-*kovy_prednaska.docx*

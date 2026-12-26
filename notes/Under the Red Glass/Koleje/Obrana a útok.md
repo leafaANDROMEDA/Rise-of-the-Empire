@@ -63,7 +63,3 @@ Závěsy: Pokud tam nějaké byly, teď jsou z nich jen plesnivé cáry. Větši
 Umyvadla: Polovina z nich je rozbitá na kusy. V těch zbývajících někdo pravidelně pere své zakrvácené obvazy nebo tam čistí boty od bláta.
 
 Zrcadla: Žádné není vcelku. Střepy jsou ale oblíbenou komoditou – studenti si je vylamují ze zdí a používají je jako improvizované řezné zbraně. Ta trocha skla, co zbyla, je počmáraná nápisy
-
----
-
-*Koleje(1).docx*

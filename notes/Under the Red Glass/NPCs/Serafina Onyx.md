@@ -6,7 +6,7 @@ data-race="Elfka"
 data-age="19"
 data-profession="Profesorka"
 data-location="Akademie Stříbrného moře"
-data-info="Učí prváky základní kouzla a biologii šelem. Při výuce léčení pracuje s energiemi."
+data-info="Učí prváky základy praktické magie. Při výuce léčení pracuje s energiemi."
 data-description="Elegantní, chladná elfka s havraními vlasy."
 ></div>
 
@@ -15,7 +15,3 @@ Její skutečné jméno je Lillia. Pracuje jako tajná agentka Gatewatch. V souk
 Dotek Onyxu – +9 k zásahu, 3d6 + 5 nekrotického zranění. Cíl nelze léčit do začátku jejího příštího tahu.
 Útok kouzlem +9, záchrana proti kouzlům DC 17. Pomocí Animate Dead může ovládat až šest kostlivců naráz.
 </div>
-
----
-
-*Npc(1).pptx · Základ(1).docx*

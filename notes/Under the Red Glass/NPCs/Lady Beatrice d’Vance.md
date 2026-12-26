@@ -15,7 +15,3 @@ Nesnáší Valerianovu šikanu. Chce rychle dostudovat, získat známosti a zalo
 Šlechtické vychování – má výhodu při hodech na Inteligenci (Historie) a Charisma (Zdvořilost) v otázkách etikety, šlechty a diplomacie.
 Má pečlivě zapečetěný doporučující dopis.
 </div>
-
----
-
-*Npc(1).pptx*

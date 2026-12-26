@@ -12,7 +12,3 @@ V kartě je uvedená jako člověk a cleric. Má tři sloty 1. úrovně a dva sl
 Hledá způsob, jak vyvolat duše ztracené v Astrálním moři. Chce najít nebo oživit ztraceného bratra.
 Má slabost pro Lumiu, která se jí jako jedna z mála nebojí.
 </div>
-
----
-
-*Npc(1).pptx*
