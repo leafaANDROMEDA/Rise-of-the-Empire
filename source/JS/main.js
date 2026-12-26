@@ -1,7 +1,8 @@
 const contentEl = document.getElementById('content');
 const sidebar = document.getElementById('sidebar');
 const compact = window.matchMedia('(max-width: 44rem)');
-const role = campaignId === 'REDGLASS' ? roleId(params.get('role') || '') : params.get('role');
+// Role může přijít jako identifikátor i jako jméno (např. ve starším odkazu).
+const role = roleId(params.get('role') || '');
 window.PLAYER_ROLE = Object.hasOwn(campaign.roles, role) ? role : null;
 const visibleNotes = new Set();
 const worldMap = 'source/json/worldmap.json';
@@ -11,7 +12,7 @@ async function loadMarkdownPage(pageId) {
   if (!visibleNotes.has(pageId)) return;
   const request = ++lastRequest;
   try {
-    const response = await fetch(pageId);
+    const response = await fetch(pageId, {cache: 'no-cache'});
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = pageId === worldMap ? await response.json() : await response.text();
     if (request !== lastRequest) return;
@@ -106,7 +107,7 @@ async function init() {
     contentEl.replaceChildren(document.getElementById('archive-welcome').content);
   }
   try {
-    const response = await fetch(campaign.nav);
+    const response = await fetch(campaign.nav, {cache: 'no-cache'});
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
     const list = document.querySelector('.collapsible-list');

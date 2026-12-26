@@ -377,3 +377,56 @@ th {
     #content ul { padding-left: 1.25rem; }
     #content .item { flex-wrap: wrap; }
 }
+
+
+/* Osobní příběh v The Hut – viditelný a čitelný i na mobilu. */
+[data-campaign="HUT"] #content details.Player_Info {
+    margin: 18px 0;
+    padding: 14px;
+    background: #e6cca2;
+    border: 1px solid #937047;
+    border-left: 4px solid #7d3828;
+    border-radius: 10px;
+    color: #302215;
+    line-height: 1.5;
+}
+[data-campaign="HUT"] #content details.Player_Info > summary {
+    color: #632719;
+    font-weight: 700;
+    padding: 3px 0;
+}
+[data-campaign="HUT"] #content details.Player_Info > .nested {
+    margin-top: 12px;
+}
+[data-campaign="HUT"] #content details.Player_Info .nested h3 {
+    display: block;
+    font-size: 1.05rem;
+    margin: 15px 0 5px;
+}
+[data-campaign="HUT"] #content details.Player_Info .nested p {
+    margin: 6px 0 10px;
+}
+[data-campaign="HUT"] #content details.Player_Info .nested ul {
+    padding-left: 20px;
+}
+[data-campaign="HUT"] #content details.Player_Info .nested li {
+    margin-bottom: 5px;
+}
+#content .profile-shortcut {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: #633021;
+    color: #fff3da;
+    border: 1px solid #4b1f14;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+}
+#content .profile-shortcut:hover, #content .profile-shortcut:focus-visible {
+    background: #472116;
+    outline-offset: 3px;
+}

@@ -6,6 +6,8 @@
 
 Země starých pohádek, přímořských osad a stop po dávných civilizacích, v níž se skutečnost potkává s magií.
 
+<div class="Note_Index" data-folder="Postavy" data-own="true"></div>
+
 - [Kronika](Kronika.md)
 - [Questy](Questy.md)
 - [Lokace](Lokace.md)

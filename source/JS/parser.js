@@ -81,6 +81,22 @@ function processNoteIndexes() {
     const folder = index.dataset.folder || '';
     if (!/^[A-Za-z0-9_]+$/.test(folder)) return;
     const prefix = root + folder + '/';
+    if (index.dataset.own === 'true') {
+      const role = window.PLAYER_ROLE;
+      const name = role && role !== 'DM' ? campaign.roles[role] : null;
+      const path = name && prefix + name + '.md';
+      if (!path || !visibleNotes.has(path)) {
+        index.remove();
+        return;
+      }
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'profile-shortcut';
+      button.textContent = 'Moje postava – ' + name;
+      button.addEventListener('click', () => loadMarkdownPage(path));
+      index.replaceChildren(button);
+      return;
+    }
     const entries = [...visibleNotes]
       .filter(path => path.startsWith(prefix) && path.endsWith('.md'))
       .map(path => [path, path.slice(path.lastIndexOf('/') + 1, -3)])
@@ -106,7 +122,7 @@ function processNoteIndexes() {
     ]);
     const questEntries = await Promise.all(entries.map(async entry => {
       try {
-        const response = await fetch(entry[0]);
+        const response = await fetch(entry[0], {cache: 'no-cache'});
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const md = await response.text();
         const template = document.createElement('template');
@@ -321,6 +337,12 @@ function processSections() {
 
     const section = document.createElement('details');
     section.className = tag.className;
+    // U The Hut hráč uvidí svoje oprávněné osobní poznámky bez dalšího kliknutí.
+    // Neoprávněné bloky byly odstraněny už v parseMarkdown.
+    if (campaignId === 'HUT' && tag.classList.contains('Player_Info') &&
+        window.PLAYER_ROLE && window.PLAYER_ROLE !== 'DM') {
+      section.open = true;
+    }
     if (tag.id) section.id = tag.id;
     const summary = getHeader('summary', title);
     summary.className = 'toggle';
