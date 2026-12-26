@@ -1,0 +1,71 @@
+{
+  "notes/Under the Red Glass": {
+    "Úvod.md": [],
+    "Koleje": {
+      "Cesta a směr.md": [],
+      "Jídelníček.md": [],
+      "Obrana a útok.md": []
+    },
+    "Konec prvního dějství.md": [],
+    "Locations": {
+      "Akademie Stříbrného moře.md": []
+    },
+    "NPCs": {
+      "Bum O’Hoolihan.md": [],
+      "Lady Beatrice d’Vance.md": [],
+      "Lumia Sněhová.md": [],
+      "Nicolas Bolas.md": [],
+      "Nyx.md": [],
+      "Serafina Onyx.md": [],
+      "Ugin.md": [],
+      "Valerian Throne.md": [],
+      "Xilo-Phon.md": []
+    },
+    "Přednášky": {
+      "Metalurgie.md": [],
+      "Teorie magie.md": []
+    },
+    "Příprava": {
+      "Alchymie a lektvary.md": [
+        "DM"
+      ],
+      "Amulety a spánek.md": [
+        "DM"
+      ],
+      "Astronomie.md": [
+        "DM"
+      ],
+      "Deník profesora.md": [
+        "DM"
+      ],
+      "Klub Krunýře.md": [
+        "DM"
+      ],
+      "Nový den, nová osobnost.md": [
+        "DM"
+      ],
+      "Rozřazování.md": [
+        "DM"
+      ],
+      "Test z teorie magie.md": [
+        "DM"
+      ]
+    },
+    "Studenti.md": [],
+    "Vysvědčení": {
+      "Bimbo Šourek.md": [
+        "BIMBO"
+      ],
+      "Kája.md": [
+        "KAJA"
+      ],
+      "Oltha Elingoll.md": [
+        "OLTHA"
+      ],
+      "Rozalína.md": [
+        "ROZALINA"
+      ]
+    },
+    "Výuka.md": []
+  }
+}

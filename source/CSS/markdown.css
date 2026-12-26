@@ -59,7 +59,7 @@
     font-weight: bold;
 }
 
-#content a#h3 {
+#content .building-link {
     font-size: 15px;
     color: rgb(62, 40, 8);
     display: inline;
@@ -271,4 +271,109 @@ th {
 .column_block {
     display: flex;
     gap: 20px;
+}
+
+#content { min-width: 0; overflow-wrap: anywhere; }
+#content .display { grid-template-columns: minmax(0, auto) auto; gap: 1rem; }
+.npc_block, .icon_bar, .column_block { flex-wrap: wrap; }
+.npc_block { justify-content: flex-start; gap: 1em; }
+#content .modal-content { max-width: 96vw; min-height: 0; object-fit: contain; }
+#content summary { cursor: pointer; font-weight: bold; font-size: 1.15rem; }
+#content .clickableLink {
+    padding: 0;
+    font: inherit;
+    border: 0;
+    cursor: pointer;
+    background: transparent;
+}
+#content .clickableLink, #content .building-link, #content a[href$=".md"] {
+    color: #612015;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+#content :is(.clickableLink, a):hover { color: #280600; }
+[data-campaign="REDGLASS"] #content {
+    padding: clamp(12px, 3vw, 46px);
+    line-height: 1.5;
+    color: #291a0d;
+    background: #d7bc91;
+}
+[data-campaign="REDGLASS"] #content :is(h1, h2, h3) {
+    text-transform: none;
+    line-height: 1.18;
+}
+[data-campaign="REDGLASS"] #content h1 {
+    font-size: clamp(1.7rem, 4vw, 2.75rem);
+    padding: 0 0 .2em;
+    margin: 0 0 .45em;
+    border-radius: 0;
+    color: #641811;
+}
+[data-campaign="REDGLASS"] #content h2 {
+    display: block;
+    margin: 1em 0 .4em;
+    font-size: 1.45rem;
+}
+[data-campaign="REDGLASS"] #content p {
+    max-width: 78ch;
+    margin: .6em 0;
+    font-size: 1.075rem;
+}
+[data-campaign="REDGLASS"] #content .item { align-items: baseline; }
+[data-campaign="REDGLASS"] #content .item p { margin: .1em 0; }
+[data-campaign="REDGLASS"] #content .Image_div {
+    margin: 0 0 1.4rem 1.6rem;
+    width: min(36%, 26rem);
+}
+[data-campaign="REDGLASS"] .Image_div img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: none;
+    box-shadow: 0 4px 14px #43221255;
+}
+[data-campaign="REDGLASS"] #content .building-link {
+    text-transform: none;
+    font: inherit;
+}
+@media (max-width: 53rem) {
+    [data-campaign="REDGLASS"] #content .Image_div {
+        float: none;
+        width: min(100%, 14rem);
+        margin: 0 auto;
+    }
+}
+@media (max-width: 40rem) {
+    [data-campaign="REDGLASS"] .wide-table,
+    [data-campaign="REDGLASS"] .wide-table :is(tbody, tr, td) { display: block; }
+    [data-campaign="REDGLASS"] .wide-table thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        overflow: hidden;
+    }
+    [data-campaign="REDGLASS"] .wide-table td { border: 0; padding: 4px 0; }
+    [data-campaign="REDGLASS"] .wide-table td:first-child {
+        background: #522e151a;
+        margin-top: .75rem;
+        padding-left: 6px;
+    }
+    [data-campaign="REDGLASS"] .wide-table td::before {
+        content: attr(data-label) " ";
+        color: #612015;
+        font-weight: bold;
+    }
+}
+[data-campaign="REDGLASS"] #content :is(.Player_Info, .Day) {
+    margin: .75rem 0;
+    padding: .6rem 1rem;
+    background: #fff3;
+    border-left: .25rem solid #702116;
+}
+[data-campaign="REDGLASS"] #content summary { color: #641811; }
+@media (max-width: 44rem) {
+    #content .display { grid-template-columns: minmax(0, 1fr); }
+    #content .zoomable { max-width: 100%; object-fit: contain; }
+    #content ul { padding-left: 1.25rem; }
+    #content .item { flex-wrap: wrap; }
 }

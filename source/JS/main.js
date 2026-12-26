@@ -1,171 +1,123 @@
 const contentEl = document.getElementById('content');
 const sidebar = document.getElementById('sidebar');
-
-init();
+const compact = window.matchMedia('(max-width: 44rem)');
+const role = params.get('role');
+window.PLAYER_ROLE = Object.hasOwn(campaign.roles, role) ? role : null;
+const visibleNotes = new Set();
+const worldMap = 'source/json/worldmap.json';
+let lastRequest = 0;
 
 async function loadMarkdownPage(pageId) {
+  if (!visibleNotes.has(pageId)) return;
+  const request = ++lastRequest;
   try {
-    if(pageId.includes(".md")) {
-      const rest = await fetch(pageId);
-      if (!rest.ok) throw new Error('Failed to fetch: ' + rest.status);
-      const md = await rest.text();
-      parseMarkdown(md, pageId);
-    }
-    else {
+    const response = await fetch(pageId);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = pageId === worldMap ? await response.json() : await response.text();
+    if (request !== lastRequest) return;
+    if (pageId === worldMap) {
       contentEl.innerHTML = '<div id="map"></div>';
-      const rest = await fetch(pageId)
-      .then(res => res.json())
-      .then(data => {
       buildMap(data);
-      });
+    } else {
+      parseMarkdown(data, pageId);
     }
-  }
-  catch (err) {
-    contentEl.innerHTML = '<p>Error loading page: ' + err.message + '</p>';
+    contentEl.scrollTop = 0;
+    for (const link of sidebar.querySelectorAll('.note-link')) {
+      if (link.dataset.path === pageId) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  } catch (error) {
+    if (request === lastRequest) contentEl.textContent = 'Záznam nelze načíst. ' + error.message;
   }
 }
 
-async function start(pageId) {
-  try {
-    const rest = await fetch(pageId)
-  .then(res => res.json())
-  .then(data => {
-    const ul = document.querySelector('.collapsible-list');
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = '#';
-    a.className = 'note-link';
-    const fullPath = `source/json/worldmap.json`; // include subfolder path
-    a.dataset.path = fullPath;
-    a.textContent = "World Map";
-    li.appendChild(a);
-    ul.appendChild(li);
-    buildNavBar(data, ul);
-  });
-  }
-  catch (err) {
-    contentEl.innerHTML = '<p>Error loading page: ' + err.message + '</p>';
-  }
-  setUpEvents();
+function addNote(parent, path, title) {
+  const li = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = '#';
+  link.className = 'note-link';
+  link.dataset.path = path;
+  link.textContent = title;
+  li.appendChild(link);
+  parent.appendChild(li);
+  visibleNotes.add(path);
 }
 
-function buildNavBar(folder, parentEl, basePath = '') {
-  for (const key in folder) {
-    const value = folder[key];
-    const li = document.createElement('li');
-
+function buildNavBar(folder, parent, basePath) {
+  for (const [key, value] of Object.entries(folder)) {
+    const path = basePath + '/' + key;
     if (key.endsWith('.md')) {
-      if(testVisibility(value)) {
-        continue;
-      }
-      const a = document.createElement('a');
-      a.href = '#';
-      a.className = 'note-link';
-      const fullPath = `${basePath}/${key}`; // include subfolder path
-      a.dataset.path = fullPath;
-      if (value.includes("--DEAD--")) {
-        a.textContent = key.replace('.md', '') + " ✝";
-      }
-      else {
-        a.textContent = key.replace('.md', '');
-      }
-      li.appendChild(a);
-    } else {   
-        if(basePath == '') {
-          buildNavBar(value,parentEl ,`${key}`); // recursive with folder path
-          
-        }
-        else {
-          const span = document.createElement('span');
-          span.className = 'toggle';
-          span.textContent = '▶ ' + key;
-          const nested = document.createElement('ul');
-          nested.className = 'nested';
-          li.appendChild(span);
-          li.appendChild(nested);
-          buildNavBar(value, nested, `${basePath}/${key}`); // recursive with folder path
-        }
+      if (testVisibility(value)) continue;
+      const title = key.slice(0, -3) + (value.includes('--DEAD--') ? ' ✝' : '');
+      addNote(parent, path, title);
+      continue;
     }
 
-    parentEl.appendChild(li);
-  }
-}
+    const nested = document.createElement('ul');
+    nested.className = 'nested';
+    buildNavBar(value, nested, path);
+    if (!nested.childElementCount) continue;
 
-function testGetValue(dictonary, key) {
-  if(dictonary && dictonary[key]) {
-    return dictonary[key];
-  }
-  else {
-    return "Ghost";
-  }
-}
-
-function setUpEvents() {
-  // Navigation link handling
-  document.querySelectorAll('.note-link').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();                // prevent default link navigation
-      const pageId = link.dataset.path;    // get which page to load
-      loadMarkdownPage(pageId);          // inject into #content
+    const li = document.createElement('li');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'toggle';
+    toggle.textContent = key;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      nested.style.display = open ? 'none' : 'block';
     });
-  });
-
-  document.querySelectorAll('.collapsible-list .toggle').forEach(item => {
-    item.addEventListener('click', () => {
-      const nested = item.nextElementSibling;
-      if (nested) {
-        nested.style.display = nested.style.display === 'block' ? 'none' : 'block';
-
-        // Optional: toggle arrow
-        item.textContent = item.textContent.startsWith('▶')
-          ? item.textContent.replace('▶', '▼')
-          : item.textContent.replace('▼', '▶');
-      }
-    });
-  });
-}
-
-function init() {
-  const header = document.getElementById('main_header');
-  const currentCampaign = localStorage.getItem('selectedCampaign') || 'RISE';
-  const toggleBtn = document.getElementById('toggle-sidebar');
-  const urlParams = new URLSearchParams(window.location.search);
-  let navFileToLoad = '';
-
-  toggleBtn.addEventListener('click', () => {
-    sidebar.classList.toggle('collapsed');
-  });
-
-  document.querySelectorAll('.backLink').forEach(roleBtn => {
-        roleBtn.addEventListener('click', () => {
-          // redirect to your main page with role as query param
-          window.location.href = `index.html`;
-        });
-      });
-
-  window.addEventListener('resize', updateCarousel);
-  window.PLAYER_ROLE = urlParams.get('role');
-  
-  header.textContent = CAMPAIGNS[currentCampaign] || CAMPAIGNS['RISE'];
-
-  switch (currentCampaign) {
-    case 'RISE':
-      header.textContent += " - " + testGetValue(PLAYERS_RISE, window.PLAYER_ROLE);
-      navFileToLoad = 'source/json/NavBar.json';
-      break;
-    case 'NEVERWITCH':
-      header.textContent += " - " + testGetValue(PLAYERS_NEVERWITCH, window.PLAYER_ROLE);
-      navFileToLoad = 'source/json/NavBarNever.json';
-      break;
-    case 'REDCITY':
-      header.textContent += " - " + testGetValue(PLAYERS_REDCITY, window.PLAYER_ROLE);
-      navFileToLoad = 'source/json/NavBarRedCity.json';
-      break;
-    default:
-      header.textContent += " - Campaign";
-      navFileToLoad = 'source/json/NavBar.json';
-      break;
+    li.append(toggle, nested);
+    parent.appendChild(li);
   }
-
-  start(navFileToLoad); 
 }
+
+function setCollapsed(collapsed) {
+  sidebar.classList.toggle('collapsed', collapsed);
+  document.getElementById('toggle-sidebar').setAttribute('aria-expanded', String(!collapsed));
+}
+
+async function init() {
+  const title = campaign.title + ' – ' + (campaign.roles[window.PLAYER_ROLE] || 'Host');
+  document.title = title;
+  document.getElementById('main_header').textContent = title;
+  document.body.dataset.campaign = campaignId;
+  document.getElementById('toggle-sidebar').addEventListener('click', () => {
+    setCollapsed(!sidebar.classList.contains('collapsed'));
+  });
+  setCollapsed(compact.matches);
+  compact.addEventListener('change', () => setCollapsed(compact.matches));
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.carousel').forEach(updateCarousel);
+  });
+  sidebar.addEventListener('click', event => {
+    const link = event.target.closest('.note-link');
+    if (!link) return;
+    event.preventDefault();
+    if (compact.matches) setCollapsed(true);
+    loadMarkdownPage(link.dataset.path);
+  });
+
+  if (campaign.home) {
+    contentEl.textContent = 'Načítám kroniku…';
+  } else {
+    contentEl.replaceChildren(document.getElementById('archive-welcome').content);
+  }
+  try {
+    const response = await fetch(campaign.nav);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const list = document.querySelector('.collapsible-list');
+    if (!campaign.home) addNote(list, worldMap, 'World Map');
+    for (const [root, folder] of Object.entries(data)) {
+      buildNavBar(folder, list, root);
+    }
+    if (campaign.home) await loadMarkdownPage(campaign.home);
+  } catch (error) {
+    contentEl.textContent = 'Navigaci nelze načíst. ' + error.message;
+  }
+}
+
+init();

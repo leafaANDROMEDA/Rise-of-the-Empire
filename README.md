@@ -3,12 +3,13 @@ web: https://jakpik.github.io/Rise-of-the-Empire/
 ## Použití
 Pro vytvoření poznámky, záznamu z kampaně, či NPC a dalších... Stačí vytvořit soubor s koncovkou .md v příslušné složce.
 Všechny poznámky lze najít ve složce notes.
-Po vytvoření souboru lze udělat jednu ze dvou variant:
-1. Uložit soubor a dát o tom vědět na serveru. Já poté přegeneruju soubor NavBar.json který dělá vizualizaci navigačního menu
-2. Uložíte soubor a poté v source/json/NavBar.json ručně dopíšete do stromové struktury váš nový soubor. Nedoporučovaná varianta
-   
-> Důležité <br>
-> Projevení změn není okamžité, a změna navigačního menu bude po oznámení většinou prováděna v noci.
+### Navigace kampaní
+
+- **Under the Red Glass** má vlastní složku [notes/Under the Red Glass](<notes/Under the Red Glass>) a vlastní [NavBarRedGlass.json](source/json/NavBarRedGlass.json). Po přidání, přejmenování nebo změně tagů spusť v kořeni repozitáře `python source/json/generate_json.py REDGLASS`. Do stejného commitu přidej i přegenerovaný soubor. Úvodní stránka se jmenuje `Úvod.md`.
+- **Rise of the Empire** používá `python source/json/generate_json.py RISE` (také výchozí volba bez argumentu). Generátor vynechá celou složku Under the Red Glass a soubory vedené výhradně v dalších dvou navigacích.
+- **Neverwitch all along** a **Red City of Faith** používají ručně spravované `NavBarNever.json` a `NavBarRedCity.json`. Jejich složky se částečně překrývají s Rise of the Empire.
+
+Názvy, role, navigace a případná úvodní stránka každé kampaně jsou v [constants.js](source/JS/constants.js).
 
 ### Obrázky:
 v určitých místech lze přidávat obrázky v takovém případě je nutné jejich správně zapsání. Lze přidat více obrázků, stačí je zapsat a rozdělovat pomocí čárky. Obrázky budou ukládány ve složce Images.
@@ -22,7 +23,30 @@ v určitých místech lze přidávat obrázky v takovém případě je nutné je
 > ```
 
 ### Viditelnost a efekty
-Lze přidávat tagy viditelnosti, např. --LYBA-- <br>
+Tagy piš na samostatný řádek na začátku souboru. Lze je spojit, například `--LYBA----MAGIC--`. Bez tagu role je stránka společná. Více rolí znamená, že stačí jedna z nich. DM vidí všechny záznamy kampaně.
+
+| Zápis | Kdo vidí obsah v Under the Red Glass |
+| --- | --- |
+| `--DM--` | Jen DM |
+| `--ROZALINA--` | Rozalína a DM |
+| `--OLTHA--` | Oltha Elingoll a DM |
+| `--KAJA--` | Kája a DM |
+| `--BIMBO--` | Bimbo Šourek a DM |
+| `--MAGIC----SCHOLAR----MISSING--` | Všichni, u jména NPC se zobrazí tři ikony |
+
+Pro neveřejný odstavec na jinak společné stránce vlož blok bez prázdných řádků. Pro konkrétní postavu nahraď `DM` identifikátorem její role.
+
+```html
+<div class="Player_Info" id="DM" data-title="DM · Poznámky k postavě">
+Text pro vypravěče
+</div>
+```
+
+> **Viditelnost funguje jen v rozhraní webu.** Kdokoli si může vybrat roli DM nebo otevřít zdrojové soubory na veřejném GitHubu.
+
+U bloku `Day` lze místo čísla dne použít přímo `data-date="28. září"`. Odkazy na jiné zápisky piš relativně k otevřenému souboru, například `[Ugin](NPCs/Ugin.md)`. V bloku `Location` lze uvést `data-npc="Ugin, Lumia Sněhová"`. Jména odpovídají názvům souborů ve složce NPCs bez koncovky.
+
+
 Tagy efektu:
 <table>
   <tr>

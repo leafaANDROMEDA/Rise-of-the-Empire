@@ -2,7 +2,8 @@ function buildItem(tag, attributeName) {
     const div = document.createElement('div');
     div.className = 'item';
 
-    div.appendChild(getHeader('h3', attributeName + ':'));
+    const labels = {race: 'Rasa', age: 'Věk', profession: 'Povolání', location: 'Místo'};
+    div.appendChild(getHeader('h3', (labels[attributeName] || attributeName) + ':'));
 
     div.appendChild(getAttributeParagraph(tag.dataset[attributeName]));
     return div;
@@ -15,11 +16,8 @@ function buildItemList(attributeName, content) {
                     .toLowerCase()         // make lowercase
                     .replace(/\s+/g, '-'); // replace spaces with dashes
                     
-    div.appendChild(getHeader('h3', attributeName + ':', link));
-
-    const p = document.createElement('p');
-    p.textContent = content;
-    div.appendChild(p);
+    div.appendChild(getHeader('h3', attributeName + (content ? ':' : ''), link));
+    if (content) div.appendChild(getAttributeParagraph(content));
     return div;
 }
 
@@ -29,7 +27,7 @@ function getHeader(header, title, link) {
         tempHeader = document.createElement('a');
         tempHeader.textContent = title;
         tempHeader.href = link;
-        tempHeader.id = header;
+        tempHeader.className = 'building-link';
     }
     else {
         tempHeader = document.createElement(header);
@@ -65,7 +63,7 @@ function BuildImage(src, height) {
     const img = document.createElement('img');
     img.src = src;
     img.alt = src;
-    img.style.height = height==0 ? 300 : height + 'px';
+    if (height) img.style.height = typeof height === 'number' ? height + 'px' : height;
     img.className = 'zoomable';
     img.onclick = openImage;
     return img;
@@ -128,23 +126,6 @@ function separator() {
     return separator;
 }
 
-function constructTaskList(tag) {
-    const tasksList = document.createElement('ul');
-    const tasksAttr = tag.dataset['tasks'];
-    const taskArr = tasksAttr ? tasksAttr.split(',').map(item => item.trim()) : [];
-
-    taskArr.forEach(task => {
-        const li = document.createElement('li');
-        li.href = "notes/Quests/" + task + ".md";
-        li.textContent = task;
-        li.className = 'clickableLink';
-        li.style.cursor = 'pointer';
-        tasksList.appendChild(li);
-    });
-
-    return tasksList;
-}
-
 function constructBuildingList(tag) {
     const tasksList = document.createElement('ul');
     const tasksAttr = tag.dataset['buildings'];
@@ -152,7 +133,7 @@ function constructBuildingList(tag) {
 
     taskArr.forEach(task => {
         const li = document.createElement('li');
-        const pair = task.split(':').map(item => item.trim());
+        const pair = task.split(/:(.*)/).map(item => item.trim());
         li.appendChild(buildItemList(pair[0], pair[1]));
         tasksList.appendChild(li);
     });
@@ -160,19 +141,23 @@ function constructBuildingList(tag) {
     return tasksList;
 }
 
-function constructNPCList(tag, md) {
-    const tasksList = document.createElement('ul');
-    const tasksAttr = tag.dataset['npc'];
-    const taskArr = tasksAttr ? tasksAttr.split(',').map(item => item.trim()) : [];
-    const path = md.split('/');
-    taskArr.forEach(task => {
+// Při propojování lokací, postav a úkolů používej jen viditelné cesty z menu.
+function constructNoteList(names, folder, locationPath = '') {
+    const list = document.createElement('ul');
+    const location = locationPath.split('/').pop().replace(/\.md$/, '');
+    for (const name of (names || '').split(',').map(s => s.trim()).filter(Boolean)) {
+        const paths = [...visibleNotes].filter(path =>
+            path.includes('/' + folder + '/') && path.endsWith('/' + name + '.md'));
+        const path = paths.length === 1 ? paths[0] : paths.find(p => p.includes('/' + location + '/'));
+        if (!path) continue;
         const li = document.createElement('li');
-        li.href = path[0] + "/NPCs/" + path[2] + "/" + path[4].replace('.md', '') +  "/" + task + ".md";
-        li.textContent = task;
-        li.className = 'clickableLink';
-        li.style.cursor = 'pointer';
-        tasksList.appendChild(li);
-    });
-
-    return tasksList;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'clickableLink';
+        button.textContent = name;
+        button.addEventListener('click', () => loadMarkdownPage(path));
+        li.appendChild(button);
+        list.appendChild(li);
+    }
+    return list;
 }

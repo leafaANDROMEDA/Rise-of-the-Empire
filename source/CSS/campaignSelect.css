@@ -1,80 +1,73 @@
-/* Základní styly pro reset a dokonalé vycentrování */
+* { box-sizing: border-box; }
+
 body {
     margin: 0;
     font-family: sans-serif;
-    background-color: #000; /* Úplně černé pozadí dá kartám více vyniknout */
-    color: white;
-    display: flex;
-    align-items: center;    /* Vystředí grid vertikálně */
-    justify-content: center; /* Vystředí grid horizontálně */
-    min-height: 100vh;
-    overflow: hidden; /* Skryje posuvníky, pokud by se karty nevešly na menší monitor */
+    background: #000;
+    color: #fff;
 }
 
-/* Obal pro celý grid - zrušen okraj (margin), protože centrujeme přes body */
-main {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-/* Velká mřížka pro kampaně (2x2) */
+/* Výška je minimum. Na nízkém displeji zůstane celá stránka posuvná. */
 .campaign-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 30px; /* Větší mezery mezi velkými kartami */
-    width: 95vw;
-    max-width: 1400px; /* Výrazně zvětšeno z 800px na 1400px */
-    height: 90vh; /* Roztáhne se téměř na celou výšku obrazovky */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(9rem, 1fr);
+    gap: clamp(12px, 2vmin, 30px);
+    padding: clamp(14px, 3vmin, 36px);
+    margin-inline: auto;
+    max-width: 1500px;
+    min-height: 100vh;
+    min-height: 100svh;
 }
 
-/* Jednotlivé karty kampaní */
 .campaign-card {
+    grid-column: span 2;
     position: relative;
-    border-radius: 16px; /* Trochu kulatější rohy pro obří karty */
+    border-radius: 16px;
     overflow: hidden;
     text-decoration: none;
     color: white;
+    background-color: #211b19;
     background-size: cover;
     background-position: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 3px solid #222;
 }
 
-/* Efekt po najetí myší */
-.campaign-card:not(.disabled):hover {
-    transform: scale(1.02);
-    box-shadow: 0 0 30px rgba(255, 69, 0, 0.7); 
-    border-color: #ff4500;
-    z-index: 10;
-}
+/* Tři karty nahoře, dvě širší dole. */
+.campaign-card:nth-last-child(-n+2) { grid-column: span 3; }
 
-/* Tmavý překryv, aby byl text lépe čitelný */
 .card-overlay {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.44);
     transition: background 0.3s ease;
 }
 
-.campaign-card:not(.disabled):hover .card-overlay {
-    background: rgba(0, 0, 0, 0.1); /* Pozadí se po najetí ještě více odhalí */
-}
-
-/* Nadpisy kampaní */
 .campaign-card h2 {
+    margin: 0;
     text-align: center;
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 1); /* Silnější stín pro lepší čitelnost */
-    font-size: 3rem; /* Zvětšené písmo (bylo 1.8rem) */
-    padding: 0 20px;
-    letter-spacing: 2px;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 6px #000, 0 0 20px #000;
+    font-size: clamp(1.4rem, 2.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: 0.03em;
 }
 
-/* Styly pro neaktivní kampaň (West Marches) */
+.campaign-card:is(:focus-visible, :hover):not(.disabled) {
+    transform: scale(1.015);
+    box-shadow: 0 0 22px rgba(255, 69, 0, 0.65);
+    border-color: #ff4500;
+    z-index: 1;
+}
+
+.campaign-card:is(:focus-visible, :hover):not(.disabled) .card-overlay {
+    background: rgba(0, 0, 0, 0.18);
+}
+
 .disabled {
     cursor: not-allowed;
     filter: grayscale(80%);
@@ -82,22 +75,56 @@ main {
 
 .badge {
     position: absolute;
-    top: 25px;
-    right: 25px;
-    background: #c0392b;
+    top: 10px;
+    right: 12px;
+    background: #b53328;
     color: white;
-    padding: 8px 18px;
+    padding: 5px 12px;
     border-radius: 8px;
-    font-size: 1.2rem;
+    font-size: clamp(0.75rem, 1.3vw, 1.1rem);
     font-weight: bold;
-    z-index: 2;
     box-shadow: 3px 3px 8px rgba(0,0,0,0.6);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-/* ==== CESTY K OBRÁZKŮM POZADÍ */
-#camp1 { background-image: url('../../Images/page_ui/rise_of_empire_bg.jpg'); } 
+@media (max-width: 54rem) {
+    .campaign-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: minmax(7rem, 1fr);
+    }
+    .campaign-grid .campaign-card { grid-column: span 1; }
+    .campaign-grid .campaign-card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 34rem) {
+    .campaign-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: minmax(6rem, 1fr);
+        gap: 10px;
+        padding: 12px;
+    }
+    .campaign-card h2 { font-size: clamp(1.2rem, 5.7vw, 1.8rem); }
+    .badge { top: 6px; right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .campaign-card, .card-overlay { transition: none; }
+}
+
+#camp1 { background-image: url('../../Images/page_ui/rise_of_empire_bg.jpg'); }
 #camp2 { background-image: url('../../Images/page_ui/neverwitch_bg.jpg'); }
 #camp3 { background-image: url('../../Images/page_ui/red_city_bg.jpg'); }
 #camp4 { background-image: url('../../Images/page_ui/hut.jpg'); }
+#camp5 { background-image: url('../../Images/redglasswalpaper.png'); }
+
+@media (max-width: 34rem) and (max-height: 35rem),
+       (max-width: 54rem) and (max-height: 24.25rem) {
+    .campaign-grid {
+        padding: 8px;
+        gap: 6px;
+        grid-auto-rows: minmax(5.25rem, 1fr);
+    }
+    .card-overlay { padding: 6px; }
+    .badge { top: 3px; right: 5px; padding: 3px 6px; font-size: .65rem; }
+}

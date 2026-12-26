@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -11,28 +11,30 @@
   <link rel="stylesheet" href="source/CSS/playerTag.css" />
   <link rel="stylesheet" href="source/CSS/map.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 </head>
 <body>
   <div class="bg_glow" style="--x: 50; --y: 0; --cl: #ef010160"></div>
-  <header class="backLink">
+  <header>
+    <a class="backLink" href="index.html" aria-label="Zpět na výběr kampaně">
 		<div class="header_block">
 		<img src="Images/page_ui/dungeons-and-dragons.png" alt="D&D Logo" id="logo"/>
 		<h1 id="main_header">Rise of the Empire</h1>
 	</div>
+    </a>
   </header>
 	<main>
 		<aside id="sidebar">
 			<div class="Nav_Header">
-				<button id="toggle-sidebar">☰</button>
-				<h2>Navigation Menu</h2>
+				<button id="toggle-sidebar" aria-label="Přepnout navigaci" aria-controls="note-navigation">☰</button>
+				<h2>Navigace</h2>
 			</div>
-			<div class="Nav_Body">
+			<div class="Nav_Body" id="note-navigation">
 				<ul class="collapsible-list">
 				</ul>
 			</div>
 		</aside>
 		<div class="content" id="content">
+          <template id="archive-welcome">
             <div style="text-align: center; margin-top: 10vh; padding: 0 20px;">
                 <h1 style="font-family: 'Alex Brush', cursive; font-size: 4rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Vítejte v archivu!</h1>
                 <div class="separator" style="margin: 20px auto; width: 60%;"></div>
@@ -68,14 +70,15 @@
                 <p>Ardana už nebavý osamělé babičky v okolí a proto se rozhodl 
                     zavzpomínat na staré dobré časy když měl ještě Fennan.</p>
             </div>
+          </template>
         </div>
 	</main>
 
 
 
   <!-- marked.js (Markdown → HTML) -->
-   <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"></script>
   <script src="source/JS/mapBuild.js"></script>
   <script src="source/JS/constants.js"></script>
   <script src="source/JS/controls.js"></script>

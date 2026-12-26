@@ -2,7 +2,7 @@ function openImage(img) {
   const modal = document.getElementById("imageModal");
   const modalImg = document.getElementById("modalImage");
   modal.style.display = "flex";
-  const imgsrc = img.srcElement.alt;
+  const imgsrc = img.currentTarget.src;
   modalImg.src = imgsrc;
 }
 
@@ -32,32 +32,18 @@ function spinCarousel(offset, carousel) {
     updateCarousel(carousel);
 }
 
+// Stejný zápis podporují názvy v menu, tagy v souboru i bloky Player_Info.
+function roleId(value) {
+  const name = value.replace(/^--|--$/g, '').trim().toUpperCase();
+  if (name === 'ALGAR') return 'ALGAAR';
+  const entry = Object.entries(campaign.roles).find(([, label]) => label.toUpperCase() === name);
+  return entry ? entry[0] : name;
+}
+
+// Vrací true, pokud se má položka v aktuálním pohledu skrýt.
 function testVisibility(value) {
-    var tag = [];
-    if(Array.isArray(value)) {
-      tag = value;
-    }
-    else {
-      tag.push(value.replace(/^--|--$/g, ''));
-    }
-    if(tag){
-        if(Object.keys(tag).length === 0) {
-            return false;
-        }
-        else if(!tag.some(v => PLAYERS.includes(v))) {
-            return false;
-        }
-        else if(window.PLAYER_ROLE == "DM") {
-            return false;
-        }
-        else if(tag.includes(window.PLAYER_ROLE)) {
-            return false;
-        }
-        else {
-            return true;
-        }
-    }
-    else {
-        return false;
-    }
+  if (window.PLAYER_ROLE === 'DM') return false;
+  const tags = Array.isArray(value) ? value : [value];
+  const roles = tags.map(roleId).filter(id => PLAYERS.has(id));
+  return roles.length > 0 && !roles.includes(window.PLAYER_ROLE);
 }

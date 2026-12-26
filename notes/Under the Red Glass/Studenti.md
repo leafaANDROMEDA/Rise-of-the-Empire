@@ -1,13 +1,21 @@
-# Studenti prvního ročníku
+# Studenti
 
-| Předmět | Rozalína | Oltha Elingoll | Kája | Bimbo Šourek |
-|---|---|---|---|---|
-| Astronomie | Excelentní | Excelentní | Dobře | Výborně |
-| Etika využití konstruktů | Excelentní | Nedostatečně | Excelentní | Dostatečně |
-| Praktická magie | Výborně | Chvalitebně | Chvalitebně | Dostatečně |
-| Teorie magie | Výborně | Dobře | Dobře | Chvalitebně |
-| Biologie šelem | Dobře | Chvalitebně | Výborně | Excelentní |
-| Kuchyň v terénu | Dobře | Dobře | Výborně | Výborně |
-| Alchymie a lektvary | Nedostatečně | Excelentní | Excelentní | Výborně |
+## První ročník
 
-Zdroj: vysvědčení.pptx.
+- [Rozalína](<Vysvědčení/Rozalína.md>)
+- [Oltha Elingoll](<Vysvědčení/Oltha Elingoll.md>)
+- [Kája](<Vysvědčení/Kája.md>)
+- [Bimbo Šourek](<Vysvědčení/Bimbo Šourek.md>)
+- [Lady Beatrice d’Vance](<NPCs/Lady Beatrice d’Vance.md>)
+
+## Druhý ročník
+
+[Nyx](NPCs/Nyx.md)
+
+## Třetí ročník
+
+[Valerian Throne](<NPCs/Valerian Throne.md>)
+
+---
+
+*vysvědčení.pptx · Npc(1).pptx*

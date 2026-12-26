@@ -1,49 +1,72 @@
-import os
+"""Generate navigation from Markdown. Run with REDGLASS to update only the academy."""
+import argparse
 import json
+from pathlib import Path
 import re
 
-# Folder to scan
-NOTES_DIR = "notes"
+HERE = Path(__file__).resolve().parent
+NOTES = HERE.parents[1] / "notes"
+ACADEMY = NOTES / "Under the Red Glass"
+STATUS = {
+    "CRAFTSMAN", "CURSED", "DIVINE", "GUARD", "HEALER", "MAGIC", "MERCHANT",
+    "MISSING", "NOBLE", "ROGUE", "SCHOLAR", "UNDEAD", "WARRIOR",
+}
 
-PLAYERS = ["DM","ALGAAR","KRAG","LYBA","SADOSU","RAAL","TOHRU"]
-FORBIDEN_TAGS = ["", ":|:", "|:", ":|", "-:|:"]
-STATUS_TAGS = ["CRAFTSMAN", "CURSED", "DIVINE", "GUARD", "HEALER", "MAGIC", "MERCHANT", "MISSING", "NOBLE", "ROGUE", "SCHOLAR", "UNDEAD", "WARRIOR"]
 
-def scan_folder(folder):
+def read_tags(path):
+    # Same tag-only lines as in parser.js. Ignore table separators and inline examples.
+    tags = set()
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if not re.fullmatch(r"(?:\s*--[A-Za-z0-9_]+--)+\s*", line):
+            continue
+        for tag in re.findall(r"--([A-Z0-9_]+)--", line.upper()):
+            if tag not in STATUS:
+                tags.add({"ALGAR": "ALGAAR", "DEAD": "--DEAD--"}.get(tag, tag))
+    return sorted(tags)
+
+
+def scan_folder(folder, exclude=()):
     result = {}
-    for item in os.listdir(folder):
-        path = os.path.join(folder, item)
-        if os.path.isdir(path):
-            # Recursively build subfolder structure
-            result[item] = scan_folder(path)
-        elif item.endswith(".md"):
-            # Check if file contains --DEAD--
-            is_dead = False
-            arr = []
-            with open(path, "r", encoding="utf-8") as md_file:
-                content = md_file.read()
-
-                tags = set(re.findall(r'--(.*?)--', content))
-                for tag in tags:
-                    tag = tag.upper()
-                    if tag == "ALGAR":
-                        tag = "ALGAAR"
-                        is_dead = True
-                    if FORBIDEN_TAGS.__contains__(tag) or STATUS_TAGS.__contains__(tag):
-                        continue
-                    if PLAYERS.__contains__(tag):
-                        arr.append(tag)
-                    else:
-                        arr.append(f"--{tag}--")
-            # Add file entry with marker if dead
-            if len(arr) > 0:
-                result[item] = arr
-            else:
-                result[item] = []
+    for path in sorted(folder.iterdir(), key=lambda p: (p.name != "Úvod.md", p.name)):
+        if path in exclude:
+            continue
+        if path.is_dir():
+            contents = scan_folder(path, exclude)
+            if contents:
+                result[path.name] = contents
+        elif path.suffix == ".md":
+            result[path.name] = read_tags(path)
     return result
 
+
+def existing_paths(filename):
+    """The three older campaigns share some files in notes/."""
+    def walk(folder, base):
+        for key, value in folder.items():
+            path = base / key
+            if isinstance(value, dict):
+                yield from walk(value, path)
+            else:
+                yield path
+
+    data = json.loads((HERE / filename).read_text(encoding="utf-8"))
+    return set(walk(data, NOTES.parent))
+
+
+def generate(campaign):
+    if campaign == "REDGLASS":
+        root, target = ACADEMY, "NavBarRedGlass.json"
+        exclude = set()
+    else:
+        root, target = NOTES, "NavBar.json"
+        other = existing_paths("NavBarNever.json") | existing_paths("NavBarRedCity.json")
+        exclude = {ACADEMY} | (other - existing_paths(target))
+    data = {root.relative_to(NOTES.parent).as_posix(): scan_folder(root, exclude)}
+    (HERE / target).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{target} updated")
+
+
 if __name__ == "__main__":
-    nav_structure = {"notes": scan_folder(NOTES_DIR)}
-    with open("source/json/NavBar.json", "w", encoding="utf-8") as f:
-        json.dump(nav_structure, f, indent=2, ensure_ascii=False)
-    print("notes.json updated!")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("campaign", choices=["RISE", "REDGLASS"], nargs="?", default="RISE")
+    generate(cli.parse_args().campaign)

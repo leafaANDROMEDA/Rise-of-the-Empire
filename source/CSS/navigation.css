@@ -4,7 +4,7 @@ main {
     background-size: cover;
 	transition: all 0.3s ease;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
 	margin: 0;
 }
 
@@ -53,7 +53,7 @@ aside {
   float: right;
   font-style: italic;
   margin: 0;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   display: grid;
   grid-template-rows: auto 1fr;
 }
@@ -117,4 +117,41 @@ ul {
 
 .backLink {
   cursor: pointer;
+}
+
+.backLink { display: block; text-decoration: none; }
+.header_block { display: flow-root; }
+#sidebar.collapsed :is(.Nav_Body, h2) { display: none; }
+.collapsible-list { padding: 8px; }
+.collapsible-list .nested { padding-left: 14px; list-style: none; }
+.collapsible-list .toggle, .collapsible-list a {
+  display: block;
+  background: transparent;
+  border: 0;
+  color: #ffdda9;
+  text-align: left;
+  font: inherit;
+  padding: 5px 2px;
+}
+.collapsible-list .toggle { font-weight: bold; }
+.collapsible-list .toggle::before { content: "▸ "; }
+.collapsible-list .toggle[aria-expanded="true"]::before { content: "▾ "; }
+.collapsible-list [aria-current="page"] { color: #fff; background: #ba402c55; }
+.collapsible-list :is(button, a):is(:hover, :focus-visible) {
+  color: white;
+  text-decoration: underline;
+}
+
+@media (max-width: 44rem) {
+  header #main_header { font-size: 1.3rem; }
+  header #logo { margin-right: 10px; height: 36px; }
+  main { position: relative; grid-template-columns: 36px minmax(0, 1fr); }
+  #sidebar:not(.collapsed) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 999;
+    max-width: 95vw;
+    background-color: #331e15;
+  }
+  #content { margin: 6px; padding: 10px; }
 }

@@ -3,49 +3,62 @@ const START_DATE = [3003, 5, 16];
 
 function parseMarkdown(md, pageId) {
   const parsed = preprocessCallouts(md);
-  contentEl.innerHTML = marked.parse(parsed);
-  contentEl.append(buildModal());
+  // Kontrola souboru chrání i před zastaralým seznamem v navigaci.
+  if (testVisibility(foundTags)) {
+    contentEl.textContent = 'Tento záznam není pro vybranou roli dostupný.';
+    return;
+  }
+  const template = document.createElement('template');
+  template.innerHTML = marked.parse(parsed);
+  template.content.querySelectorAll('.Player_Info').forEach(tag => {
+    const id = roleId(tag.id);
+    if (window.PLAYER_ROLE !== 'DM' && (!PLAYERS.has(id) || id !== window.PLAYER_ROLE)) {
+      tag.remove();
+    }
+  });
+  contentEl.replaceChildren(template.content, buildModal());
   processNPCTags();
   processLocationTags(pageId);
   processQuestTags();
-  processDayTag();
-  processPlayerInfoTag();
+  processSections();
   processHeadingTags();
   processImageViewTags();
-  processCharacterSheet()
-
-  
-
-  document.querySelectorAll('.content .toggle').forEach(item => {
-    item.addEventListener('click', () => {
-      const nested = item.nextElementSibling;
-      if (nested) {
-        nested.style.display = nested.style.display === 'block' ? 'none' : 'block';
-        // Optional: toggle arrow
-        item.textContent = item.textContent.startsWith('▶')
-          ? item.textContent.replace('▶', '▼')
-          : item.textContent.replace('▼', '▶');
-      }
-    });
-  });
-
-  document.querySelectorAll('.clickableLink').forEach(item => {
-    item.addEventListener('click', () => {
-      loadMarkdownPage(item.href);
+  processNoteLinks(pageId);
+  // Na malém displeji se u širokých tabulek zobrazí záhlaví u každé hodnoty.
+  contentEl.querySelectorAll('table').forEach(table => {
+    const headers = Array.from(table.querySelectorAll('thead th'), th => th.textContent);
+    if (headers.length < 4) return;
+    table.classList.add('wide-table');
+    table.querySelectorAll('tbody tr').forEach(row => {
+      Array.from(row.cells).forEach((cell, index) => { cell.dataset.label = headers[index]; });
     });
   });
 }
 
+// Odkazy v Markdownu se vztahují k právě otevřené poznámce, i na GitHub Pages.
+function processNoteLinks(pageId) {
+  const base = new URL('.', document.baseURI);
+  const current = new URL(pageId, base);
+  contentEl.querySelectorAll('a[href$=".md"]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), current);
+    if (!url.href.startsWith(base.href)) return;
+    const path = decodeURIComponent(url.href.slice(base.href.length));
+    if (visibleNotes.has(path)) {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        loadMarkdownPage(path);
+      });
+    } else {
+      link.replaceWith(link.textContent);
+    }
+  });
+}
+
 function processHeadingTags() {
-  const tags = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+  const tags = contentEl.querySelectorAll('h1, h2, h3, h4, h5, h6');
 
   tags.forEach(tag => {
-    if (!tag.id) { // only set if missing
-    tag.id = tag.textContent
-      .trim()                // remove extra spaces
-      .toLowerCase()         // make lowercase
-      .replace(/\s+/g, '-'); // replace spaces with dashes
-  }
+    if (!tag.id) tag.id = tag.textContent.trim().toLowerCase().replace(/\s+/g, '-');
   });
 }
 
@@ -58,24 +71,15 @@ function preprocessCallouts(md) {
         .trim()
         .split(/\n/)
         .map(line => line.replace(/^>\s?/, '').trim())
-        .filter(line => line.length > 0 || line.includes('--DEAD--'));
-
-      const body = lines.map(l => `<p>${l}</p>`).join('\n');
-      return calloutBlock(kind, lines);//`<div class="callout" id="${kind.toLowerCase()}">\n${body}\n</div>`;
+        .filter(Boolean);
+      return calloutBlock(kind, lines);
     }
   );
-  let lines = md.split('\n');
-
-lines = lines.filter(line => {
-  const tagsInLine = line.match(/--\w+--/g); // find all --TAG-- in the line
-  if (tagsInLine) {
-    foundTags.push(...tagsInLine); // add all found tags to the array
-    return false; // remove this line from the content
-  }
-  return true; // keep the line
-});
-
-return lines.join('\n');
+  return md.split('\n').filter(line => {
+    if (!/^(?:\s*--\w+--)+\s*$/.test(line)) return true;
+    foundTags.push(...line.toUpperCase().match(/--\w+--/g));
+    return false;
+  }).join('\n');
 }
 
 function calloutBlock(kind, lines) {  
@@ -96,7 +100,7 @@ function processImageViewTags() {
   tags.forEach(tag => {
     const card = document.createElement('div');
     card.className = 'Image_div';
-    card.appendChild(getImage(tag, tag.style.height || '300px'));
+    card.appendChild(getImage(tag, tag.style.height));
 
     tag.parentNode.replaceChild(card, tag);
   });
@@ -123,10 +127,12 @@ function processLocationTags(md) {
     const NPC = document.createElement('div');
     building.appendChild(getHeader('h2', 'Budovy'));
     building.appendChild(constructBuildingList(tag));
-    NPC.appendChild(getHeader('h2', 'NPCs'));
-    NPC.appendChild(constructNPCList(tag, md));
-    div.appendChild(building);
-    div.appendChild(NPC);
+    const people = constructNoteList(tag.dataset.npc, 'NPCs', md);
+    if (tag.dataset.buildings) div.appendChild(building);
+    if (people.childElementCount) {
+      NPC.append(getHeader('h2', 'NPCs'), people);
+      div.appendChild(NPC);
+    }
     card.appendChild(div);
 
     tag.parentNode.replaceChild(card, tag);
@@ -136,9 +142,9 @@ function processLocationTags(md) {
 function addIcons() {
   const div = document.createElement('div');
   div.className = 'icon_bar';
-  for(let tag of foundTags) {
+  for (const tag of new Set(foundTags)) {
     var cleanTag = tag.replace(/--/g, '');
-    if(PLAYERS.includes(cleanTag.toUpperCase())) {
+    if (PLAYERS.has(roleId(tag))) {
       continue;
     }
     cleanTag = cleanTag.toLowerCase();
@@ -150,8 +156,6 @@ function addIcons() {
     tooltip.textContent = cleanTag.charAt(0).toUpperCase() + cleanTag.slice(1);
     container.appendChild(tooltip);
     div.appendChild(container);
-    //
-    //div.appendChild(BuildImage("Images/icons/" + cleanTag + ".jpg", "30px"));
   }
   return div
 }
@@ -173,10 +177,9 @@ function processNPCTags() {
     block.appendChild(getHeader('h1', title));
     block.appendChild(addIcons());
     article.appendChild(block);
-    article.appendChild(buildItem(tag, 'race'));
-    article.appendChild(buildItem(tag, 'age'));
-    article.appendChild(buildItem(tag, 'profession'));
-    article.appendChild(buildItem(tag, 'location'));
+    for (const field of ['race', 'age', 'profession', 'location']) {
+      if (tag.dataset[field]) article.appendChild(buildItem(tag, field));
+    }
     header.appendChild(article);
     
     if(tag.dataset['img']) {
@@ -186,12 +189,10 @@ function processNPCTags() {
     card.appendChild(header);
 
     card.appendChild(separator());
-    card.appendChild(getHeader('h2', 'Info'));
-    card.appendChild(getAttributeParagraph(tag.dataset['info']));
-    card.appendChild(getHeader('h2', 'Description'));
-    card.appendChild(getAttributeParagraph(tag.dataset['description']));
-    card.appendChild(getHeader('h2', 'Tasks'));
-    card.appendChild(constructTaskList(tag));
+    if (tag.dataset.info) card.append(getHeader('h2', 'Info'), getAttributeParagraph(tag.dataset.info));
+    if (tag.dataset.description) card.append(getHeader('h2', 'Popis'), getAttributeParagraph(tag.dataset.description));
+    const tasks = constructNoteList(tag.dataset.tasks, 'Quests');
+    if (tasks.childElementCount) card.append(getHeader('h2', 'Úkoly'), tasks);
 
     tag.parentNode.replaceChild(card, tag);
   });
@@ -220,52 +221,6 @@ function processQuestTags() {
   });
 }
 
-function processPlayerInfoTag(_tag, parent) {
-	var doc = document;
-	if(_tag != undefined) {
-	const parser = new DOMParser();
-	doc = parser.parseFromString(_tag.innerHTML, "text/html");
-	}
-  	const tags = document.querySelectorAll('.Player_Info');
-
-  tags.forEach(tag => {
-    var visible = [];
-    visible.push(tag.id);
-    if(!testVisibility(tag.id.toUpperCase())) {
-      const rawName = tag.id;
-      const split = tag.innerHTML.split(/\n/);
-      const title = rawName || 'Unnamed Event';
-
-      const card = document.createElement('div');
-    card.className = 'Player_Info';
-    card.id = tag.id;
-
-
-      const h2 = getHeader('h2', '');
-      h2.className = 'toggle';
-      h2.textContent = '▶ ' + title;
-    const div = document.createElement('div');
-      div.className = 'nested';
-    div.style="display: none;"
-
-    for(var key in split) {
-        div.appendChild(getAttributeParagraph(split[key]));
-      }
-      card.appendChild(h2);
-    card.appendChild(div);
-    if(parent != undefined) {
-      parent.appendChild(card);
-    }
-    else {
-      tag.parentNode.replaceChild(card, tag);
-    }
-  }
-  else {
-    tag.remove();
-  }
-  });
-}
-
 function dateParser(dateStr) {
   var day = (START_DATE[2] + +dateStr) % 30 + 1;
   var month = ((START_DATE[2] + +dateStr) / 30 + START_DATE[1]) % 12 + 1;
@@ -273,75 +228,34 @@ function dateParser(dateStr) {
   return `${day}.${Math.floor(month)}`;
 }
 
-function processDayTag() {
-  const tags = document.querySelectorAll('.Day');
+// Nativní rozbalovací bloky lze ovládat i klávesnicí. Vnořené bloky zůstávají živé.
+function processSections() {
+  contentEl.querySelectorAll('.Day, .Player_Info, .Character_Sheet').forEach(tag => {
+    let title = 'Character Sheet';
+    if (tag.classList.contains('Day')) {
+      title = tag.dataset.date || dateParser(tag.dataset.day);
+    } else if (tag.classList.contains('Player_Info')) {
+      title = tag.dataset.title || campaign.roles[roleId(tag.id)] || tag.id;
+    }
 
-  tags.forEach(tag => {
-    const rawName = dateParser(tag.dataset['day']);
-    const title = rawName || 'Unnamed Event';
-
-    const card = document.createElement('div');
-	card.className = "Day";
-
-	const h1 = getHeader('h1', '');
-    h1.className = 'toggle';
-    h1.textContent = ' ' + title;
-	const div = document.createElement('div');
-    div.className = 'nested';
-	div.style="display: none;"
-
-	Array.from(tag.childNodes).forEach(node => {
-        if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('Player_Info')) {
-    // Process Player_Info into structured card
-			div.appendChild(node.cloneNode(true));
-		} 
-		else if (node.nodeType === Node.TEXT_NODE) {
-			// Clean up and split text content into paragraphs
-			const text = node.data.split(/\n/);
-			if (text.length > 0) {
-			// Split on blank lines or double newlines
-			text.forEach(pText => {
-				const p = document.createElement('p');
-				p.textContent = pText.trim();
-				if (p.textContent.length > 0) div.appendChild(p);
-			});
-			}
-		} 
-		else {
-			// Preserve other element types as-is
-			div.appendChild(node.cloneNode(true));
-		}
-    });
-    
-	card.appendChild(h1);
-	card.appendChild(div);
-
-    tag.parentNode.replaceChild(card, tag);
-  });
-}
-
-function processCharacterSheet() {
-  const tags = document.querySelectorAll('.Character_Sheet');
-
-  tags.forEach(tag => {
-
-  const card = document.createElement('div');
-  card.className = "Character_Sheet";
-
-	const h1 = getHeader('h1', '');
-    h1.className = 'toggle';
-    h1.textContent = '▶ Character Sheet';
-	const div = document.createElement('div');
-    div.className = 'nested';
-	div.style="display: none;"
-
-	Array.from(tag.childNodes).forEach(node => {
-			div.appendChild(node.cloneNode(true));
-    });
-    
-	card.appendChild(h1);
-	card.appendChild(div);
-
-    tag.parentNode.replaceChild(card, tag);
+    const section = document.createElement('details');
+    section.className = tag.className;
+    if (tag.id) section.id = tag.id;
+    const summary = getHeader('summary', title);
+    summary.className = 'toggle';
+    section.appendChild(summary);
+    const body = document.createElement('div');
+    body.className = 'nested';
+    for (const node of Array.from(tag.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        for (const line of node.data.split('\n')) {
+          if (line.trim()) body.appendChild(getAttributeParagraph(line.trim()));
+        }
+      } else {
+        body.appendChild(node);
+      }
+    }
+    section.appendChild(body);
+    tag.replaceWith(section);
   });
 }

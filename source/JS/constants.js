@@ -1,29 +1,37 @@
-const PLAYERS = ["DM","ALGAAR","KRAG","LYBA","RAAL","SADOSU","TOHRU","HENRY","MELORIA","JACHYM","JOZA","GOLIATH"];
-const PLAYERS_RISE = {
-  DM: "DM",
-  ALGAAR: "Algaar",
-  KRAG: "Krag",
-  LYBA: "Lyba",
-  RAAL: "Raal",
-  SADOSU: "Sadosu",
-  TOHRU: "Tohru"
-};
-
-const PLAYERS_NEVERWITCH = {
-  DM: "DM",
-  HENRY: "Henry Bastle",
-  MELORIA: "Meloria",
-  JACHYM: "Jáchym Podolský"
-};
-
-const PLAYERS_REDCITY = {
-  DM: "DM",
-  JOZA: "Józa",
-  GOLIATH: "Goliath"
-};
-
+// Společný registr pro výběr role, nadpis, navigaci i tagy viditelnosti.
 const CAMPAIGNS = {
-  RISE: "Rise of the Empire",
-  NEVERWITCH: "Neverwitch all along",
-  REDCITY: "Red City of Faith"
+  RISE: {
+    title: "Rise of the Empire",
+    nav: "source/json/NavBar.json",
+    roles: {
+      DM: "DM", ALGAAR: "Algaar", KRAG: "Krag", LYBA: "Lyba",
+      RAAL: "Raal", SADOSU: "Sadosu", TOHRU: "Tohru"
+    }
+  },
+  NEVERWITCH: {
+    title: "Neverwitch all along",
+    nav: "source/json/NavBarNever.json",
+    roles: { DM: "DM", HENRY: "Henry Bastle", MELORIA: "Meloria", JACHYM: "Jáchym Podolský" }
+  },
+  REDCITY: {
+    title: "Red City of Faith",
+    nav: "source/json/NavBarRedCity.json",
+    roles: { DM: "DM", JOZA: "Józa", GOLIATH: "Goliath" }
+  },
+  REDGLASS: {
+    title: "Under the Red Glass",
+    nav: "source/json/NavBarRedGlass.json",
+    home: "notes/Under the Red Glass/Úvod.md",
+    wallpaper: "Images/redglasswalpaper.png",
+    roles: {
+      DM: "DM", ROZALINA: "Rozalína", OLTHA: "Oltha Elingoll",
+      KAJA: "Kája", BIMBO: "Bimbo Šourek"
+    }
+  }
 };
+
+const PLAYERS = new Set(Object.values(CAMPAIGNS).flatMap(c => Object.keys(c.roles)));
+const params = new URLSearchParams(location.search);
+const requestedCampaign = params.get("campaign") || localStorage.getItem("selectedCampaign");
+const campaignId = Object.hasOwn(CAMPAIGNS, requestedCampaign) ? requestedCampaign : "RISE";
+const campaign = CAMPAIGNS[campaignId];
