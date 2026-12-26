@@ -30,3 +30,11 @@ Praktické cvičení s alchymistickým ohněm v L32 skončilo nehodou a ošetře
 <h3>Etika využití konstruktů</h3>
 Köster studentům zadal dodatečná témata samostatných esejí za zameškanou výuku.
 </div>
+
+<div class="Player_Info" id="BIMBO" data-title="Bimbova seminární práce z etiky – splněno">
+<a href="Studijní povinnosti/Bimbo – Etika využití konstruktů.md">Dopady výchovy dětí neempatickými konstrukty</a>
+</div>
+
+<div class="Player_Info" id="FRESA" data-title="Fresina seminární práce z etiky – splněno">
+<a href="Studijní povinnosti/Fresa – Etika využití konstruktů.md">Morální status společenských konstruktů</a>
+</div>

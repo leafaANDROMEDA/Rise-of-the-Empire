@@ -1,8 +1,8 @@
---ROZALINA----KAJA--
+--ROZALINA----ANDARNA--
 
 # Nový den, nová osobnost
 
-*Rozalína a Kája*
+*Rozalína a Andarna*
 
 Chlad dřevěné podlahy a suchý, štiplavý pach křídového prachu a starého pergamenu je to první, co vám pomalu vrací vědomí.
 

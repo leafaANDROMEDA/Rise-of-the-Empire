@@ -30,21 +30,19 @@ class CampaignNavigation(unittest.TestCase):
         for path in preparation:
             self.assertEqual(read_tags(path), ["DM"], path.name)
         for name, role in (("Rozalína", "ROZALINA"), ("Oltha Elingoll", "OLTHA"),
-                           ("Kája", "KAJA"), ("Bimbo Šourek", "BIMBO")):
+                           ("Andarna", "ANDARNA"), ("Bimbo Šourek", "BIMBO")):
             self.assertEqual(read_tags(ACADEMY / "Vysvědčení" / (name + ".md")), [role])
 
     def test_session_visibility(self):
         participants = ["BIMBO", "FRESA"]
         for path in (
-            "Kronika kampaně.md",
+            "Kronika Bimba a Fresy.md",
             "Locations/Kabinet Nicolase Bolase.md",
             "Locations/Karanténní prostory KGB.md",
             "Locations/Mapová místnost M1.md",
             "Locations/Místnost magických podstavců.md",
             "Locations/Úkryt U1.md",
-            "NPCs/Kyblík.md", "NPCs/Toast Rock.md",
-            "Magické předměty/Hřejivé rukavice.md",
-            "Magické předměty/Magický předmět s blesky.md",
+            "NPCs/Toast Rock.md",
         ):
             self.assertEqual(read_tags(ACADEMY / path), participants, path)
         self.assertEqual(read_tags(ACADEMY / "Quests/Bolasova dohoda.md"), ["FRESA"])
@@ -52,3 +50,16 @@ class CampaignNavigation(unittest.TestCase):
         self.assertEqual(read_tags(ACADEMY / "Studijní povinnosti/Fresa – Etika využití konstruktů.md"), ["FRESA"])
         self.assertEqual(read_tags(ACADEMY / "Frakce/KGB.md"), [])
         self.assertEqual(read_tags(ACADEMY / "Postavy/Fresa.md"), [])
+
+    def test_andarna_and_first_act(self):
+        for path in ("Kronika kampaně.md", "Locations/Úkryt U2.md", "Locations/Úkryt U11.md",
+                     "Postavy/Andarna.md", "NPCs/Hitabdud.md"):
+            self.assertEqual(read_tags(ACADEMY / path), [], path)
+        self.assertEqual(read_tags(ACADEMY / "Nový den, nová osobnost.md"), ["ANDARNA", "ROZALINA"])
+        self.assertFalse((ACADEMY / "Magické předměty").exists())
+        self.assertFalse((ACADEMY / "Vysvědčení/Kája.md").exists())
+        self.assertFalse((ACADEMY / "NPCs/Kyblík.md").exists())
+        for student in ("Bimbo", "Fresa"):
+            assignment = ACADEMY / "Studijní povinnosti" / (student + " – Etika využití konstruktů.md")
+            self.assertIn('data-status="Splněný"', assignment.read_text(encoding="utf-8"))
+        self.assertIn('Odevzdaná seminární práce', (ACADEMY / "Studijní povinnosti/Fresa – Etika využití konstruktů.md").read_text(encoding="utf-8"))

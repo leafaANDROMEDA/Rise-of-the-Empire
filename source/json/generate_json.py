@@ -21,7 +21,7 @@ def read_tags(path):
             continue
         for tag in re.findall(r"--([A-Z0-9_]+)--", line.upper()):
             if tag not in STATUS:
-                tags.add({"ALGAR": "ALGAAR", "DEAD": "--DEAD--"}.get(tag, tag))
+                tags.add({"ALGAR": "ALGAAR", "KAJA": "ANDARNA", "DEAD": "--DEAD--"}.get(tag, tag))
     return sorted(tags)
 
 

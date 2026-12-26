@@ -36,6 +36,7 @@ function spinCarousel(offset, carousel) {
 function roleId(value) {
   const name = value.replace(/^--|--$/g, '').trim().toUpperCase();
   if (name === 'ALGAR') return 'ALGAAR';
+  if (campaignId === 'REDGLASS' && (name === 'KAJA' || name === 'KÁJA')) return 'ANDARNA';
   const entry = Object.entries(campaign.roles).find(([, label]) => label.toUpperCase() === name);
   return entry ? entry[0] : name;
 }

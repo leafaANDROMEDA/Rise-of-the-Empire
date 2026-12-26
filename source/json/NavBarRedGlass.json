@@ -10,10 +10,11 @@
       "Obrana a útok.md": []
     },
     "Konec prvního dějství.md": [],
-    "Kronika kampaně.md": [
+    "Kronika Bimba a Fresy.md": [
       "BIMBO",
       "FRESA"
     ],
+    "Kronika kampaně.md": [],
     "Locations": {
       "Akademie Stříbrného moře.md": [],
       "Kabinet Nicolase Bolase.md": [
@@ -40,27 +41,16 @@
       "Úkryt U1.md": [
         "BIMBO",
         "FRESA"
-      ]
-    },
-    "Magické předměty": {
-      "Hřejivé rukavice.md": [
-        "BIMBO",
-        "FRESA"
       ],
-      "Magický předmět s blesky.md": [
-        "BIMBO",
-        "FRESA"
-      ]
+      "Úkryt U11.md": [],
+      "Úkryt U2.md": []
     },
     "NPCs": {
       "Bum O’Hoolihan.md": [],
       "Doktor Paterson.md": [],
       "Enhet Köster.md": [],
       "Fenrik Brime.md": [],
-      "Kyblík.md": [
-        "BIMBO",
-        "FRESA"
-      ],
+      "Hitabdud.md": [],
       "Lady Beatrice d’Vance.md": [],
       "Lumia Sněhová.md": [],
       "Nicolas Bolas.md": [],
@@ -75,10 +65,11 @@
       "Xilo-Phon.md": []
     },
     "Nový den, nová osobnost.md": [
-      "KAJA",
+      "ANDARNA",
       "ROZALINA"
     ],
     "Postavy": {
+      "Andarna.md": [],
       "Bimbo Šourek.md": [],
       "Fresa.md": []
     },
@@ -112,11 +103,11 @@
       ]
     },
     "Vysvědčení": {
+      "Andarna.md": [
+        "ANDARNA"
+      ],
       "Bimbo Šourek.md": [
         "BIMBO"
-      ],
-      "Kája.md": [
-        "KAJA"
       ],
       "Oltha Elingoll.md": [
         "OLTHA"

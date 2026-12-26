@@ -40,11 +40,13 @@ Tagy piš na samostatný řádek na začátku souboru. Lze je spojit, napříkla
 | `--DM--` | Jen DM |
 | `--ROZALINA--` | Rozalína a DM |
 | `--OLTHA--` | Oltha Elingoll a DM |
-| `--KAJA--` | Kája a DM |
+| `--ANDARNA--` | Andarna a DM |
 | `--BIMBO--` | Bimbo Šourek a DM |
 | `--FRESA--` | Fresa a DM |
 | `--BIMBO----FRESA--` | Bimbo, Fresa a DM |
 | `--MAGIC----SCHOLAR----MISSING--` | Všichni, u jména NPC se zobrazí tři ikony |
+
+Starší tag `--KAJA--` a odkaz s rolí `KAJA` zůstávají kompatibilní s Andarnou; nové poznámky používají `--ANDARNA--`.
 
 Pro neveřejný odstavec na jinak společné stránce vlož blok bez prázdných řádků. Pro konkrétní postavu nahraď `DM` identifikátorem její role.
 

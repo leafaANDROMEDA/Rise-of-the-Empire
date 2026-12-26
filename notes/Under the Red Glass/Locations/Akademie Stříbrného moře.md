@@ -58,12 +58,15 @@ V [Klubu sýra](<Klub sýra.md>) se peče pizza a v tréninkovém sále se procv
 - [Ošetřovna](<Ošetřovna.md>)
 - [Levitující ostrov se stájemi](<Levitující ostrov se stájemi.md>)
 - [Město u akademie](<Město u akademie.md>)
+- [Úkryt U2](<Úkryt U2.md>)
+- [Úkryt U11](<Úkryt U11.md>)
 
 ## Dění na akademii
 
 - [KGB](<../Frakce/KGB.md>)
 - [Výuka](<../Výuka.md>)
 - [Studenti](<../Studenti.md>)
+- [Kronika kampaně](<../Kronika kampaně.md>)
 
 <div class="Player_Info" data-roles="BIMBO,FRESA" data-title="Objevené prostory">
 <ul>
@@ -72,6 +75,6 @@ V [Klubu sýra](<Klub sýra.md>) se peče pizza a v tréninkovém sále se procv
 <li><a href="Místnost magických podstavců.md">Místnost magických podstavců</a></li>
 <li><a href="Karanténní prostory KGB.md">Karanténní prostory KGB</a></li>
 <li><a href="Kabinet Nicolase Bolase.md">Kabinet Nicolase Bolase</a></li>
-<li><a href="../Kronika kampaně.md">Kronika kampaně</a></li>
+<li><a href="../Kronika Bimba a Fresy.md">Kronika Bimba a Fresy</a></li>
 </ul>
 </div>

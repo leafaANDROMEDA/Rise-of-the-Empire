@@ -1,7 +1,7 @@
 const contentEl = document.getElementById('content');
 const sidebar = document.getElementById('sidebar');
 const compact = window.matchMedia('(max-width: 44rem)');
-const role = params.get('role');
+const role = campaignId === 'REDGLASS' ? roleId(params.get('role') || '') : params.get('role');
 window.PLAYER_ROLE = Object.hasOwn(campaign.roles, role) ? role : null;
 const visibleNotes = new Set();
 const worldMap = 'source/json/worldmap.json';
