@@ -4,10 +4,28 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from source.json.generate_json import ACADEMY, HERE, NOTES, existing_paths, read_tags, scan_folder
+from source.json.generate_json import ACADEMY, HUT, HERE, NOTES, existing_paths, read_tags, scan_folder
 
 
 class CampaignNavigation(unittest.TestCase):
+    def test_hut_navigation_is_current_and_separate(self):
+        manifest = json.loads((HERE / "NavBarHut.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest, {HUT.relative_to(NOTES.parent).as_posix(): scan_folder(HUT)})
+        for other in ("NavBar.json", "NavBarNever.json", "NavBarRedCity.json", "NavBarRedGlass.json"):
+            self.assertFalse(any(HUT in path.parents for path in existing_paths(other)))
+        self.assertEqual(read_tags(HUT / "Úvod.md"), [])
+        self.assertEqual(read_tags(HUT / "Výběr postav.md"), [])
+        self.assertEqual(read_tags(HUT / "Dobrodružství.md"), [])
+        for path in (HUT / "DM").rglob("*.md"):
+            self.assertEqual(read_tags(path), ["DM"], path.name)
+        for name, role in (("Ser Hurin Solanis", "HURIN"),
+                           ("Normanthos Balkathos", "NORMANTHOS"),
+                           ("Thanis Niceforos", "THANIS"),
+                           ("Shakel Silva Belus", "SHAKEL"),
+                           ("Brellknock Shadeskulk", "BRELLKNOCK"),
+                           ("Ferin Inachos", "FERIN")):
+            self.assertEqual(read_tags(HUT / "Postavy" / (name + ".md")), [role])
+
     def test_role_and_status_tags(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "postava.md"

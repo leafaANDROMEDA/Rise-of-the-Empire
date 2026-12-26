@@ -18,6 +18,17 @@ const CAMPAIGNS = {
     nav: "source/json/NavBarRedCity.json",
     roles: { DM: "DM", JOZA: "Józa", GOLIATH: "Goliath" }
   },
+  HUT: {
+    title: "The Hut",
+    nav: "source/json/NavBarHut.json",
+    home: "notes/The Hut/Úvod.md",
+    wallpaper: "Images/page_ui/hut.jpg",
+    roles: {
+      DM: "DM", HURIN: "Ser Hurin Solanis", NORMANTHOS: "Normanthos Balkathos",
+      THANIS: "Thanis Niceforos", SHAKEL: "Shakel Silva Belus",
+      BRELLKNOCK: "Brellknock Shadeskulk", FERIN: "Ferin Inachos"
+    }
+  },
   REDGLASS: {
     title: "Under the Red Glass",
     nav: "source/json/NavBarRedGlass.json",

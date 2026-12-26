@@ -1,4 +1,4 @@
-"""Generate navigation from Markdown. Run with REDGLASS to update only the academy."""
+"""Generate navigation from Markdown. Run with REDGLASS or HUT to update only that campaign."""
 import argparse
 import json
 from pathlib import Path
@@ -7,6 +7,7 @@ import re
 HERE = Path(__file__).resolve().parent
 NOTES = HERE.parents[1] / "notes"
 ACADEMY = NOTES / "Under the Red Glass"
+HUT = NOTES / "The Hut"
 STATUS = {
     "CRAFTSMAN", "CURSED", "DIVINE", "GUARD", "HEALER", "MAGIC", "MERCHANT",
     "MISSING", "NOBLE", "ROGUE", "SCHOLAR", "UNDEAD", "WARRIOR",
@@ -57,10 +58,13 @@ def generate(campaign):
     if campaign == "REDGLASS":
         root, target = ACADEMY, "NavBarRedGlass.json"
         exclude = set()
+    elif campaign == "HUT":
+        root, target = HUT, "NavBarHut.json"
+        exclude = set()
     else:
         root, target = NOTES, "NavBar.json"
         other = existing_paths("NavBarNever.json") | existing_paths("NavBarRedCity.json")
-        exclude = {ACADEMY} | (other - existing_paths(target))
+        exclude = {ACADEMY, HUT} | (other - existing_paths(target))
     data = {root.relative_to(NOTES.parent).as_posix(): scan_folder(root, exclude)}
     (HERE / target).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{target} updated")
@@ -68,5 +72,5 @@ def generate(campaign):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("campaign", choices=["RISE", "REDGLASS"], nargs="?", default="RISE")
+    cli.add_argument("campaign", choices=["RISE", "REDGLASS", "HUT"], nargs="?", default="RISE")
     generate(cli.parse_args().campaign)

@@ -1,6 +1,6 @@
 # Rise-of-the-Empire
 
-[Výběr kampaní](https://leafaandromeda.github.io/Rise-of-the-Empire/) · [Under the Red Glass](https://leafaandromeda.github.io/Rise-of-the-Empire/role_select.html?campaign=REDGLASS)
+[Výběr kampaní](https://leafaandromeda.github.io/Rise-of-the-Empire/) · [Under the Red Glass](https://leafaandromeda.github.io/Rise-of-the-Empire/role_select.html?campaign=REDGLASS) · [The Hut](https://leafaandromeda.github.io/Rise-of-the-Empire/role_select.html?campaign=HUT)
 
 ## GitHub Pages
 
@@ -16,7 +16,8 @@ Všechny poznámky lze najít ve složce notes.
 ### Navigace kampaní
 
 - **Under the Red Glass** má vlastní složku [notes/Under the Red Glass](<notes/Under the Red Glass>) a vlastní [NavBarRedGlass.json](source/json/NavBarRedGlass.json). Po přidání, přejmenování nebo změně tagů spusť v kořeni repozitáře `python source/json/generate_json.py REDGLASS`. Do stejného commitu přidej i přegenerovaný soubor. Úvodní stránka se jmenuje `Úvod.md`.
-- **Rise of the Empire** používá `python source/json/generate_json.py RISE` (také výchozí volba bez argumentu). Generátor vynechá celou složku Under the Red Glass a soubory vedené výhradně v dalších dvou navigacích.
+- **The Hut** má vlastní složku [notes/The Hut](<notes/The Hut>) a [NavBarHut.json](source/json/NavBarHut.json). Navigaci aktualizuj příkazem `python source/json/generate_json.py HUT`. Používá D&D 5e (2014), úvodní dobrodružství na 3.–6. úrovni a hlavní od 7. úrovně.
+- **Rise of the Empire** používá `python source/json/generate_json.py RISE` (také výchozí volba bez argumentu). Generátor vynechá celé složky Under the Red Glass a The Hut a soubory vedené výhradně v dalších dvou navigacích.
 - **Neverwitch all along** a **Red City of Faith** používají ručně spravované `NavBarNever.json` a `NavBarRedCity.json`. Jejich složky se částečně překrývají s Rise of the Empire.
 
 Názvy, role, navigace a případná úvodní stránka každé kampaně jsou v [constants.js](source/JS/constants.js).
@@ -45,6 +46,8 @@ Tagy piš na samostatný řádek na začátku souboru. Lze je spojit, napříkla
 | `--FRESA--` | Fresa a DM |
 | `--BIMBO----FRESA--` | Bimbo, Fresa a DM |
 | `--MAGIC----SCHOLAR----MISSING--` | Všichni, u jména NPC se zobrazí tři ikony |
+
+The Hut má vlastní role: `--HURIN--`, `--NORMANTHOS--`, `--THANIS--`, `--SHAKEL--`, `--BRELLKNOCK--`, `--FERIN--`. Soukromá karta postavy má její tag, příprava vypravěče `--DM--`. Společné stránky nemají tag role.
 
 Starší tag `--KAJA--` a odkaz s rolí `KAJA` zůstávají kompatibilní s Andarnou; nové poznámky používají `--ANDARNA--`.
 
