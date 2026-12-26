@@ -23,6 +23,7 @@ function parseMarkdown(md, pageId) {
   processSections();
   processHeadingTags();
   processImageViewTags();
+  processNoteIndexes();
   processNoteLinks(pageId);
   // Na malém displeji se u širokých tabulek zobrazí záhlaví u každé hodnoty.
   contentEl.querySelectorAll('table').forEach(table => {
@@ -50,6 +51,86 @@ function processNoteLinks(pageId) {
       });
     } else {
       link.replaceWith(link.textContent);
+    }
+  });
+}
+
+
+// Rozcestníky čtou pouze záznamy dostupné pro zvolenou roli.
+// Při odhalení poznámky a obnově navigace se jejich seznam sám aktualizuje.
+function processNoteIndexes() {
+  const root = campaign.home?.replace(/[^/]+$/, '');
+  if (!root) return;
+
+  const listFor = entries => {
+    const list = document.createElement('ul');
+    for (const [path, title] of entries) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'clickableLink';
+      button.textContent = title;
+      button.addEventListener('click', () => loadMarkdownPage(path));
+      item.appendChild(button);
+      list.appendChild(item);
+    }
+    return list;
+  };
+
+  contentEl.querySelectorAll('.Note_Index').forEach(async index => {
+    const folder = index.dataset.folder || '';
+    if (!/^[A-Za-z0-9_]+$/.test(folder)) return;
+    const prefix = root + folder + '/';
+    const entries = [...visibleNotes]
+      .filter(path => path.startsWith(prefix) && path.endsWith('.md'))
+      .map(path => [path, path.slice(path.lastIndexOf('/') + 1, -3)])
+      .sort((a, b) => a[1].localeCompare(b[1], 'cs'));
+    index.classList.add('note-index');
+    if (!entries.length) {
+      index.textContent = index.dataset.empty || 'Zatím žádné záznamy.';
+      return;
+    }
+
+    if (index.dataset.group !== 'quest-status') {
+      index.replaceChildren(listFor(entries));
+      return;
+    }
+
+    index.textContent = 'Načítám questy…';
+    const groups = new Map([
+      ['Aktivní questy', []],
+      ['Dokončené questy', []],
+      ['Ukončené bez splnění', []],
+      ['Nezahájené questy', []],
+      ['Ostatní questy', []]
+    ]);
+    const questEntries = await Promise.all(entries.map(async entry => {
+      try {
+        const response = await fetch(entry[0]);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const md = await response.text();
+        const template = document.createElement('template');
+        template.innerHTML = marked.parse(md);
+        const status = (template.content.querySelector('.Quest')?.dataset.status || '').trim().toLowerCase();
+        if (['probíhající', 'aktivní', 'přijatý'].includes(status)) return ['Aktivní questy', entry];
+        if (['splněný', 'dokončený'].includes(status)) return ['Dokončené questy', entry];
+        if (['nesplněný', 'zrušený', 'neúspěšný'].includes(status)) return ['Ukončené bez splnění', entry];
+        if (['čeká na zadání', 'nezahájený', 'připravený'].includes(status)) return ['Nezahájené questy', entry];
+      } catch (_) {
+        // Quest je stále dostupný v navigaci; nejistý stav neoznačujeme za aktivní.
+      }
+      return ['Ostatní questy', entry];
+    }));
+    // Mezitím mohl uživatel přejít na jinou stránku.
+    if (!index.isConnected) return;
+    for (const [group, entry] of questEntries) groups.get(group).push(entry);
+    index.replaceChildren();
+    for (const [label, notes] of groups) {
+      if (!notes.length) continue;
+      const section = document.createElement('section');
+      const title = getHeader('h2', label);
+      section.append(title, listFor(notes));
+      index.appendChild(section);
     }
   });
 }

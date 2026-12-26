@@ -13,18 +13,20 @@ class CampaignNavigation(unittest.TestCase):
         self.assertEqual(manifest, {HUT.relative_to(NOTES.parent).as_posix(): scan_folder(HUT)})
         for other in ("NavBar.json", "NavBarNever.json", "NavBarRedCity.json", "NavBarRedGlass.json"):
             self.assertFalse(any(HUT in path.parents for path in existing_paths(other)))
-        self.assertEqual(read_tags(HUT / "Úvod.md"), [])
-        self.assertEqual(read_tags(HUT / "Výběr postav.md"), [])
-        self.assertEqual(read_tags(HUT / "Dobrodružství.md"), [])
-        for path in (HUT / "DM").rglob("*.md"):
-            self.assertEqual(read_tags(path), ["DM"], path.name)
-        for name, role in (("Ser Hurin Solanis", "HURIN"),
-                           ("Normanthos Balkathos", "NORMANTHOS"),
-                           ("Thanis Niceforos", "THANIS"),
-                           ("Shakel Silva Belus", "SHAKEL"),
-                           ("Brellknock Shadeskulk", "BRELLKNOCK"),
-                           ("Ferin Inachos", "FERIN")):
-            self.assertEqual(read_tags(HUT / "Postavy" / (name + ".md")), [role])
+        for name in ("Úvod.md", "Družina.md", "Kronika.md", "Questy.md", "Lokace.md", "NPC.md"):
+            self.assertEqual(read_tags(HUT / name), [], name)
+        for name in ("Výběr postav.md", "Příprava družiny.md", "Pravidla u stolu.md", "Dobrodružství.md", "DM"):
+            self.assertFalse((HUT / name).exists(), name)
+        for folder in ("Quests", "Locations", "NPCs"):
+            files = list((HUT / folder).glob("*.md"))
+            self.assertTrue(files, folder)
+            for path in files:
+                self.assertEqual(read_tags(path), ["DM"], path.name)
+                if folder == "Quests":
+                    self.assertIn('data-status="Čeká na zadání"', path.read_text(encoding="utf-8"))
+        self.assertEqual(len(list((HUT / "Postavy").glob("*.md"))), 6)
+        for path in (HUT / "Postavy").glob("*.md"):
+            self.assertEqual(read_tags(path), [], path.name)
 
     def test_role_and_status_tags(self):
         with tempfile.TemporaryDirectory() as temp:

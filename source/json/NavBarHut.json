@@ -1,70 +1,180 @@
 {
   "notes/The Hut": {
     "Úvod.md": [],
-    "DM": {
-      "Deník DM.md": [
-        "DM"
-      ],
-      "Finále.md": [
-        "DM"
-      ],
-      "Hlavní dobrodružství.md": [
-        "DM"
-      ],
-      "Postup a průzkum.md": [
-        "DM"
-      ],
-      "Přechod do hlavního dobrodružství.md": [
-        "DM"
-      ],
-      "Předhra": {
-        "00 Průvodce předhrou.md": [
-          "DM"
-        ],
-        "01 Inspiring Calamity.md": [
-          "DM"
-        ],
-        "02 All Seeing Eyes.md": [
-          "DM"
-        ],
-        "03 Go I Know Not Whither.md": [
-          "DM"
-        ],
-        "04 The Cow Mother.md": [
-          "DM"
-        ]
-      },
-      "Příprava a zdroje.md": [
-        "DM"
-      ],
-      "Spojenci.md": [
-        "DM"
-      ]
-    },
-    "Dobrodružství.md": [],
+    "Družina.md": [],
     "Kronika.md": [],
-    "Postavy": {
-      "Brellknock Shadeskulk.md": [
-        "BRELLKNOCK"
+    "Locations": {
+      "Astonia.md": [
+        "DM"
       ],
-      "Ferin Inachos.md": [
-        "FERIN"
+      "Beig on Sea.md": [
+        "DM"
       ],
-      "Normanthos Balkathos.md": [
-        "NORMANTHOS"
+      "Bountiful Inn.md": [
+        "DM"
       ],
-      "Ser Hurin Solanis.md": [
-        "HURIN"
+      "Chýše Baby Jagy.md": [
+        "DM"
       ],
-      "Shakel Silva Belus.md": [
-        "SHAKEL"
+      "Horský les.md": [
+        "DM"
       ],
-      "Thanis Niceforos.md": [
-        "THANIS"
+      "Ivanovo sídlo.md": [
+        "DM"
+      ],
+      "Kanalizace Wassailu.md": [
+        "DM"
+      ],
+      "Krymap.md": [
+        "DM"
+      ],
+      "Krystalové doly.md": [
+        "DM"
+      ],
+      "Kuchyně Our Blessed Lady.md": [
+        "DM"
+      ],
+      "Kuchyně chýše.md": [
+        "DM"
+      ],
+      "Les u Beig on Sea.md": [
+        "DM"
+      ],
+      "Obydlí Nana Dot.md": [
+        "DM"
+      ],
+      "Opatství Divine Swell.md": [
+        "DM"
+      ],
+      "Podzemí Krymapu.md": [
+        "DM"
+      ],
+      "Průzkum chýše.md": [
+        "DM"
+      ],
+      "Radnice v Beig on Sea.md": [
+        "DM"
+      ],
+      "Sídlo lorda Outwooda.md": [
+        "DM"
+      ],
+      "Velká knihovna.md": [
+        "DM"
+      ],
+      "Wassail.md": [
+        "DM"
       ]
     },
-    "Pravidla u stolu.md": [],
-    "Příprava družiny.md": [],
-    "Výběr postav.md": []
+    "Lokace.md": [],
+    "NPC.md": [],
+    "NPCs": {
+      "Abby Sherk.md": [
+        "DM"
+      ],
+      "Alice.md": [
+        "DM"
+      ],
+      "Anya.md": [
+        "DM"
+      ],
+      "Baba Yaga.md": [
+        "DM"
+      ],
+      "Celine Brenis.md": [
+        "DM"
+      ],
+      "Constable Vickers.md": [
+        "DM"
+      ],
+      "Eowen Surefoot.md": [
+        "DM"
+      ],
+      "Hanna Perne.md": [
+        "DM"
+      ],
+      "Howard Perne.md": [
+        "DM"
+      ],
+      "Isabelle Sherk.md": [
+        "DM"
+      ],
+      "Isaial.md": [
+        "DM"
+      ],
+      "Ivan Bykovich.md": [
+        "DM"
+      ],
+      "Jensen.md": [
+        "DM"
+      ],
+      "Kromlich.md": [
+        "DM"
+      ],
+      "Leovani Harvein.md": [
+        "DM"
+      ],
+      "Lord Eversley Outwood.md": [
+        "DM"
+      ],
+      "Matka kráva.md": [
+        "DM"
+      ],
+      "Nana Dot.md": [
+        "DM"
+      ],
+      "Pan.md": [
+        "DM"
+      ],
+      "San Fermin.md": [
+        "DM"
+      ],
+      "Shmat Razum.md": [
+        "DM"
+      ],
+      "Shulpur.md": [
+        "DM"
+      ],
+      "Sněhová královna.md": [
+        "DM"
+      ],
+      "Toni Three Fingers.md": [
+        "DM"
+      ],
+      "Vasilisa.md": [
+        "DM"
+      ]
+    },
+    "Postavy": {
+      "Brellknock Shadeskulk.md": [],
+      "Ferin Inachos.md": [],
+      "Normanthos Balkathos.md": [],
+      "Ser Hurin Solanis.md": [],
+      "Shakel Silva Belus.md": [],
+      "Thanis Niceforos.md": []
+    },
+    "Quests": {
+      "Nesnáze lorda Outwooda.md": [
+        "DM"
+      ],
+      "Pomoc Kromlichovi.md": [
+        "DM"
+      ],
+      "Pomoc Shulpurovi.md": [
+        "DM"
+      ],
+      "Pátrání po zmizelých matkách.md": [
+        "DM"
+      ],
+      "Vyšetřování ve Wassailu.md": [
+        "DM"
+      ],
+      "Záhada v Beig on Sea.md": [
+        "DM"
+      ],
+      "Záhada v Krymapu.md": [
+        "DM"
+      ]
+    },
+    "Questy.md": []
   }
 }

@@ -16,7 +16,7 @@ Všechny poznámky lze najít ve složce notes.
 ### Navigace kampaní
 
 - **Under the Red Glass** má vlastní složku [notes/Under the Red Glass](<notes/Under the Red Glass>) a vlastní [NavBarRedGlass.json](source/json/NavBarRedGlass.json). Po přidání, přejmenování nebo změně tagů spusť v kořeni repozitáře `python source/json/generate_json.py REDGLASS`. Do stejného commitu přidej i přegenerovaný soubor. Úvodní stránka se jmenuje `Úvod.md`.
-- **The Hut** má vlastní složku [notes/The Hut](<notes/The Hut>) a [NavBarHut.json](source/json/NavBarHut.json). Navigaci aktualizuj příkazem `python source/json/generate_json.py HUT`. Používá D&D 5e (2014), úvodní dobrodružství na 3.–6. úrovni a hlavní od 7. úrovně.
+- **The Hut** má vlastní složku [notes/The Hut](<notes/The Hut>) a [NavBarHut.json](source/json/NavBarHut.json). Navigaci aktualizuj příkazem `python source/json/generate_json.py HUT`. Poznámky jsou rozdělené do složek `Postavy`, `Quests`, `Locations` a `NPCs`. Rozcestníky se automaticky řídí viditelností souborů.
 - **Rise of the Empire** používá `python source/json/generate_json.py RISE` (také výchozí volba bez argumentu). Generátor vynechá celé složky Under the Red Glass a The Hut a soubory vedené výhradně v dalších dvou navigacích.
 - **Neverwitch all along** a **Red City of Faith** používají ručně spravované `NavBarNever.json` a `NavBarRedCity.json`. Jejich složky se částečně překrývají s Rise of the Empire.
 
@@ -47,7 +47,7 @@ Tagy piš na samostatný řádek na začátku souboru. Lze je spojit, napříkla
 | `--BIMBO----FRESA--` | Bimbo, Fresa a DM |
 | `--MAGIC----SCHOLAR----MISSING--` | Všichni, u jména NPC se zobrazí tři ikony |
 
-The Hut má vlastní role: `--HURIN--`, `--NORMANTHOS--`, `--THANIS--`, `--SHAKEL--`, `--BRELLKNOCK--`, `--FERIN--`. Soukromá karta postavy má její tag, příprava vypravěče `--DM--`. Společné stránky nemají tag role.
+The Hut má vlastní role: `--HURIN--`, `--NORMANTHOS--`, `--THANIS--`, `--SHAKEL--`, `--BRELLKNOCK--`, `--FERIN--`. Základní karty postav jsou společné. Budoucí osobní poznatky mohou použít tag role. Nové questy, lokace a NPC začínají s tagem `--DM--`; po odhalení všem odstraň jen tento tag (značky efektů ponech), nebo ho nahraď jednou či více hráčskými rolemi. Neodhalené informace v bloku `Player_Info` ponech pro DM, dokud je družina skutečně nezjistí. U přijatého questu nastav `data-status="Probíhající"`, po dokončení `data-status="Splněný"` a po zrušení `data-status="Zrušený"`. Potom spusť generátor pro HUT a publikuj změny. Rozcestník Questy automaticky seskupuje viditelné úkoly podle stavu.
 
 Starší tag `--KAJA--` a odkaz s rolí `KAJA` zůstávají kompatibilní s Andarnou; nové poznámky používají `--ANDARNA--`.
 
